@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:xf="http://www.w3.org/2002/xforms"
+    xf:bogus="fix/Firefox/namespace/issue"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xs:bogus="fix/Firefox/namespace/issue"
+    xmlns:pdn="http://pdn2026/ns/1.0"
+    pdn:bogus="fix/Firefox/namespace/issue"
+    lang="fr">
+    <head>
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" charset="utf8"/>
+        <title>PDN 2026 - Atelier XForms</title>
+        <xf:model id="addressModel">
+            <xf:instance id="addressBook" src="addressBook.xml" />
+            <xf:instance id="contactTypes">
+                <types xmlns="http://pdn2026/ns/1.0">
+                    <type>
+                        <label>Téléphone</label>
+                        <value>phone</value>
+                    </type>
+                    <type>
+                        <label>Email</label>
+                        <value>email</value>
+                    </type>
+                </types>
+            </xf:instance>
+
+            <xs:schema targetNamespace="http://pdn2026/ns/1.0">
+                <xs:simpleType name="phone">
+                    <xs:restriction base="xs:string">
+                        <xs:pattern value="^(\d{2}\s?){5}"/>
+                    </xs:restriction>
+                </xs:simpleType>
+                <xs:simpleType name="email">
+                    <xs:restriction base="xs:string">
+                        <xs:pattern value="^[^@]+@[^@]+"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:schema>
+
+            <xf:bind nodeset="pdn:name" required="true()"/>
+            <xf:bind nodeset="//@when" type="xf:date"/>
+            <xf:bind nodeset="//pdn:contact[@type='email']" type="pdn:email"/>
+            <xf:bind nodeset="//pdn:contact[@type='phone']" type="pdn:phone"/>
+
+            <xf:submission method="put" resource="file:contact.xml" mediatype="application/xml"/>
+        </xf:model>
+    </head>
+    <body>
+        <h1>Carnet d'adresses avec XForms</h1>
+        <xf:group ref="instance('addressBook')">
+            <xf:label>Personne</xf:label>
+            <xf:input ref="pdn:name">
+                <xf:label>Nom</xf:label>
+            </xf:input>
+            <xf:input ref="pdn:birth/@when">
+                <xf:label>Anniversaire</xf:label>
+            </xf:input>
+            <xf:group ref="pdn:address">
+                <xf:input ref="pdn:street">
+                    <xf:label>Rue</xf:label>
+                </xf:input>
+                <xf:input ref="pdn:zipcode">
+                    <xf:label>Code postal</xf:label>
+                </xf:input>
+                <xf:input ref="pdn:city">
+                    <xf:label>Ville</xf:label>
+                </xf:input>
+            </xf:group>
+            <xf:group>
+                <xf:label>Contacts</xf:label>
+                <xf:repeat nodeset="pdn:contact" id="contact">
+                    <xf:select1 ref="@type">
+                        <xf:label>Type</xf:label>
+                        <xf:itemset nodeset="instance('contactTypes')/pdn:type">
+                            <xf:label ref="pdn:label"/>
+                            <xf:value ref="pdn:value"/>
+                        </xf:itemset>
+                        <xf:action ev:event="DOMFocusOut"><xf:rebuild/></xf:action>
+                    </xf:select1>
+                    <xf:input ref="."/>
+                    <xf:trigger>
+                        <xf:label>+</xf:label>
+                        <xf:action ev:event="DOMActivate">
+                            <xf:insert nodeset="." at="index('contact')" position="after"/>
+                            <xf:setvalue ref="//pdn:contact[index('contact')]/@*"/>
+                            <xf:setvalue ref="//pdn:contact[index('contact')]"/>
+                        </xf:action>
+                    </xf:trigger>
+                </xf:repeat>
+                <xf:trigger>
+                    <xf:label>+</xf:label>
+                    <xf:action ev:event="DOMActivate">
+                        <xf:insert nodeset="pdn:contact" position="last()"/>
+                        <xf:setvalue ref="//pdn:contact[last()]/@*"/>
+                        <xf:setvalue ref="//pdn:contact[last()]"/>
+                    </xf:action>
+                </xf:trigger>
+            </xf:group>
+            <xf:submit>
+                <xf:label>Sauvegarder</xf:label>
+            </xf:submit>
+        </xf:group>
+    </body>
+</html>

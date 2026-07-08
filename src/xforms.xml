@@ -2,7 +2,12 @@
 <?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
 	schematypens="http://purl.oclc.org/dsdl/schematron"?>
-<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:ev="http://www.w3.org/2001/xml-events">
+<?xml-stylesheet type="text/xsl" href="tei2slide.xsl"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"
+    xmlns:xf="http://www.w3.org/2002/xforms"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:x="http://www.w3.org/1999/xhtml">
     <teiHeader>
         <fileDesc>
             <titleStmt>
@@ -21,16 +26,17 @@
     <text>
         <body>
             <div type="lesson">
-                <div type="slide">
-                    <head>Pôle Document numérique <lb/>9 juillet 2026</head>
-                    <p>Atelier XForms</p>
+                <div type="slide" rend="titlePage">
+                    <head>PDN 2026</head>
+                    <p>Formation XForms</p>
                     <p>Josselin Morvan (université de Rouen Normandie)</p>
                 </div>
                 <div type="slide">
                     <head>Objectifs</head>
+                    <p>À la fin de cette formation, savoir :</p>
                     <list>
-                        <item>Déployer une application XForms simple et maîtriser l’architecture MVC (<emph>Modèle Vue Contrôleur</emph>)</item>
-                        <item>déclarer une instance XML ;</item>
+                        <item>Déployer une application XForms et maîtriser l’architecture MVC (<emph>Modèle Vue Contrôleur</emph>)</item>
+                        <item>déclarer des instances XML ;</item>
                         <item>interagir avec le modèle de données ;</item>
                         <item>contrôler et valider ses données ;</item>
                         <item>enregistrer ses données ;</item>
@@ -44,7 +50,7 @@
                 <div type="slide">
                     <head>XForms quésaco ?</head>
                     <p>XForms est un langage de balisage XML pour une nouvelle génération d’applications sur le Web. XForms n’est pas un type de document autonome, mais est destiné à être intégré à d’autres langages de balisage, tels que XHTML, ODF ou SVG.</p>
-                    <p>Une application basée sur XForms collecte et traite des données en utilisant une architecture qui sépare la présentation, la finalité et le contenu ; le traitement des données s’effectue via trois mécanismes :</p>
+                    <p>Une application fondée sur XForms collecte et traite des données en utilisant une architecture qui sépare la présentation, la finalité et le contenu ; le traitement des données s’effectue via trois mécanismes :</p>
                     <list>
                         <item>un <hi rend="bold">modèle</hi> déclaratif composé de formules pour les calculs et contraintes, de déclarations de types de données et d’autres propriétés, ainsi que de paramètres pour la soumission des données ;</item>
                         <item>une couche <hi rend="bold">vue</hi> composée de contrôles d’interface utilisateur basés sur l’intention ;</item>
@@ -56,19 +62,46 @@
                 <div type="slide">
                     <head>Historique de XForms</head>
                     <list>
-                        <item><ref target="http://www.w3.org/TR/xhtml-forms-req">XForms Requirements</ref> (4 avril 2001)</item>
-                        <item><ref target="http://www.w3.org/TR/2003/REC-xforms-20031014/">XForms 1.0</ref> (2003)</item>
-                        <item><ref target="http://www.w3.org/TR/xml-events">XML Events</ref> (2003)</item>
+                        <item><ref target="https://www.w3.org/TR/html40/">HTML 4.0</ref> (décembre 1997) — dissolution du <emph>HTML Working Group</emph></item>
+                        <item><ref target="https://www.w3.org/TR/1998/REC-xml-19980210">XML 1.0</ref> (10 février 1998) — workshop <emph>Shaping the Future of HTML</emph></item>
+                    </list>
+                    <quote>
+                        <p>In discussions, it was agreed that further extending HTML 4.0 would be difficult, as would converting 4.0 to be an XML application. The proposed way to break free of these restrictions is to make a fresh start with the next generation of HTML based upon a suite of XML tag-sets. The workshop expressed a need for a better match to database and workflow applications, and for the widely disparate capabilities of small/mobile devices. Modularizing HTML will provide the flexibility needed for this. </p>
+                    </quote>
+                    <list>
+                        <item><ref target="https://www.w3.org/TR/1998/WD-html-in-xml-19981205/">Working Draft <emph>reformulated HTML in XML</emph></ref> (5 décembre 1998) (début du travail sur XHTML)</item>
+                        <item><ref target="https://www.w3.org/TR/1999/WD-xhtml-forms-req-19990830">First Draft <emph>XHTML Extended Forms</emph></ref> (30 août 1999) — (début du travail sur XForms)</item>
+                    </list>
+                    <quote>
+                        <p>After careful consideration, the HTML Working Group has decided that the goals for the next generation of forms are incompatible with preserving backwards compatibility with browsers designed for earlier versions of HTML. It is our objective to provide a clean new forms model ("XHTML Extended Forms") based on a set of well-defined requirements. The requirements described in this document are based on experience with a very broad spectrum of form applications.</p>
+                    </quote>
+                    <list>
+                        <item><ref target="https://www.w3.org/TR/2001/REC-xhtml11-20010531/">XHTML 1.1</ref> (mai 2001) — suppression de l’appendix C</item>
+                        <!--<item><ref target="http://www.w3.org/TR/xhtml-forms-req">XForms Requirements</ref> (4 avril 2001)</item>-->
                         <item rend="soft"><ref target="http://www.w3.org/TR/xhtml2">XHTML 2</ref> (Working Draft 2002, Working Group Note 2010)</item>
-                        <item rend="soft">Création du WHATWG en juin 2004</item>
+                        <item><ref target="http://www.w3.org/TR/2003/REC-xforms-20031014/">XForms 1.0</ref> (octobre 2003)</item>
+                        <!--<item><ref target="http://www.w3.org/TR/xml-events">XML Events</ref> (2003)</item>-->
+                        <item><ref target="https://www.w3.org/2004/04/webapps-cdf-ws/"><emph>Workshop on Web Applications and Compound Documents</emph></ref> (juin 2004)</item>
+                        <!-- un sondage est organisé pour savoir si le W3C devrait étendre HTML et CSS pour les web app => refus du W3C qui préfère miser sur XML (documents composés)
+                        Faced with this decision, the people who had proposed evolving HTML and HTML forms had only two choices: 
+                        give up, or continue their work outside of the W3C. They chose the latter and registered the whatwg.org domain, 
+                        and in June 2004, the WHAT Working Group was born. 
+                        -->
+                        <item rend="soft">Création du WHATWG (juin 2004…)</item>
                         <item><ref target="http://www.w3.org/TR/2009/REC-xforms-20091020/">XForms 1.1</ref> (2009)</item>
+                        <!-- XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, 
+                            où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle. -->
                         <item rend="soft">Non renouvellement du groupe de travail sur XHTML 2 par le W3C (2009)</item>
-                        <item><ref target="https://www.w3.org/MarkUp/Forms/wiki/XPath_Expressions_Module">XPath Expressions Module</ref> (à partir de 2011).</item>
+                        <!-- victoire des éditeurs de navigateur et de HTML 5 -->
                         <item><ref target="https://www.w3.org/community/xformsusers/wiki/XForms_2.0">XForms 2</ref> (en cours depuis 2012)</item>
                     </list>
                 </div>
                 <div type="slide">
                     <head>Fonctionnement de XForms</head>
+                    <div>
+                        <head>Séparer les données de l’interface</head>
+                        <p>Le modèle est le lieu où l’on déclare les données et où on lie des propriétés aux valeurs</p>
+                    </div>
                     <div>
                         <head>Séparer les valeurs des contrôles</head>
                         <p>Le modèle spécifie les valeurs collectées (l’instance) et leur logique</p>
@@ -87,25 +120,74 @@
                         <graphic url="../assets/images/arch2.png"/>
                     </figure>
                 </div>
-                <div type="slide">
+                <!--<div type="slide">
                     <head>XForms</head>
                     <p>XForms est un dialecte XML spécialisé dans la création de formulaires web standardisé par le W3C à partir de 2006. Il s’appuie sur une architecture Modèle - Vue - Contrôleur (MVC). En distinguant fond et forme, cette technologie offre de nombreux avantages en termes de réutilisation des formulaires, de compatibilité avec les différents types de périphériques (ordinateurs, téléphones, tablettes, etc.), et d’accessibilité. Plus qu’un simple langage de formulaire, dans sa version 1.1 XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle.</p>
                     <p>La création de formulaires avec XForms permet d’éditer des instances XML directement dans un navigateur, tout en embarquant des fonctionnalités avancées propres aux technologies XML. Elle constitue donc une solution de choix pour faciliter l’édition de documents XML. Elle présente ainsi un intérêt particulier pour les ingénieurs et les chercheurs qui souhaitent travailler dans l’environnement XML. En effet, XForms facilite la mise en place de formulaires dynamiques et très complexes, comportant par exemple des répétitions, des contrôles sur les valeurs ou des règles de contraintes avancées relativement rapidement.</p>
                     <p>Malgré des qualités indéniables, cette recommandation du W3C n’a toutefois jamais été prise en charge par les navigateurs et nécessite donc l’utilisation d’un client pour s’exécuter. Pour cette leçon, nous utiliserons le client open source XSLTForms développé par Alain Couthures.</p>
+                </div>-->
+                <div type="slide">
+                    <head>Implémentations</head>
+                    <p>XForms est un dialecte XML spécialisé dans la création de formulaires web standardisé par le W3C à partir de 2006. Il s’appuie sur une architecture Modèle - Vue - Contrôleur (MVC). En distinguant fond et forme, cette technologie offre de nombreux avantages en termes de réutilisation des formulaires, de compatibilité avec les différents types de périphériques (ordinateurs, téléphones, tablettes, etc.), et d’accessibilité. Plus qu’un simple langage de formulaire, dans sa version 1.1 XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle.</p>
+                    <p>La création de formulaires avec XForms permet d’éditer des instances XML directement dans un navigateur, tout en embarquant des fonctionnalités avancées propres aux technologies XML. Elle constitue donc une solution de choix pour faciliter l’édition de documents XML. Elle présente ainsi un intérêt particulier pour les ingénieurs et les chercheurs qui souhaitent travailler dans l’environnement XML. En effet, XForms facilite la mise en place de formulaires dynamiques et très complexes, comportant par exemple des répétitions, des contrôles sur les valeurs ou des règles de contraintes avancées relativement rapidement.</p>
+                    <p><hi rend="bold">Malgré des qualités indéniables, cette recommandation du W3C n’a toutefois jamais été prise en charge par les navigateurs et nécessite donc l’utilisation d’un client pour s’exécuter. Pour cette leçon, nous utiliserons le client <emph>open source</emph> <ref target="https://github.com/AlainCouthures/declarative4all">XSLTForms</ref> développé par Alain Couthures.</hi></p>
+                    <p>Il existe d’autres implémentations, plus ou moins conformes au standard (liste non exhaustive) :</p>
+                    <list>
+                        <item><ref target="https://enketo.org/">Enketo</ref></item>
+                        <item><ref target="https://www.orbeon.com/fr/">Orbeon</ref></item>
+                        <item><ref target="https://github.com/betterFORM/betterFORM">betterForm</ref></item>
+                        <item><ref target="https://jinntec.github.io/Fore/doc/index.html">Fore</ref> (le plus éloigné du standard)</item>
+                    </list>
                 </div>
                 <div type="slide">
-                    <head>Configuration</head>
-                    <p>Pour cette leçon nous utiliserons <ref target="">BaseX</ref> pour servir nos documents XForms.</p>
-                    <p>Décompresser l’archive <code>ethap2025-atelier3-xforms.zip</code> dans <ref target="https://docs.basex.org/main/Web_Application#services">le répertoire <code>static</code> de BaseX</ref></p>
-                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="shell">
-                        <![CDATA[
-chemin/vers/basex/webapp/static/
-                        ]]>
-                    </egXML>
-                    <p>Lancer BaseX et ouvrir le navigateur web à l’adresse <ref target="http://localhost/static/ethap2025-atelier3-xforms/">http://localhost/static/ethap2025-atelier3-xforms/</ref></p>
+                    <head>Structure</head>
+                    <p>Un document XForms est un document XHTML avec :</p>
+                    <list>
+                        <item>un <hi rend="bold">modèle</hi> (<code>&lt;xf:model/&gt;</code>), placé dans l’en-tête HTML (<code>&lt;head/&gt;</code>), contenant les instances de données (<code>&lt;xf:instance/&gt;</code>) ;</item>
+                        <item>La <hi rend="bold">vue</hi> régit l’affichage et la présentation des données. Elle détermine comment les données du modèle sont représentées à l’écran. La vue est placée dans le corps du document (<code>&lt;body/&gt;</code>)</item>
+                        <item>La couche <hi rend="bold">contrôleur</hi> gère les interactions entre la vue et le modèle. Elle orchestre la mise à jour des données en réponse aux actions des utilisateurs et peut exécuter des actions spécifiques comme la soumission des données.</item>
+                    </list>
+                    <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<?xml-stylesheet href="../xsltforms/xsltforms.xsl" type="text/xsl"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://www.w3.org/1999/xhtml"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:xf="http://www.w3.org/2002/xforms">
+    <head>
+        <title>XForms</title>
+        <xf:model>
+            <xf:instance>
+                <!-- Une donnée -->
+            </xf:instance>
+            <!-- binding, soumission, etc. -->
+        </xf:model>
+    </head>
+    <body>
+        <xf:group xmlns="http://www.w3.org/2002/xforms">
+            <!-- 'Contrôles' du formulaire : champs, boutons, afficage des données, etc. -->
+        </xf:group>
+    </body>
+</html>]]></egXML>
+                    <p>L’ensemble doit être servi comme un document XML (extension <code>.xml</code> ou <code>.xhtml</code>).</p>
+                </div>
+                <div type="slide">
+                    <head><emph>Get Started!</emph></head>
+                    <list>
+                        <item>Télécharger et décompresser l’archive <ref target="https://github.com/sardinecan/ethap2025-atelier3-xforms/releases/download/exercice/exercice.zip"><code>exercice.zip</code></ref></item>
+                        <item>
+                            Les formulaires XForms doivent être rendus accessibles par un serveur
+                            <list>
+                                <item>Python : <code>python3 -m http.server &lt;port&gt; --directory /chemin/vers/exercice</code></item>
+                                <item>Visual Studio Code : plugin <code>Live preview</code></item>
+                                <item>PHP : <code>php -S localhost:8000 -t /chemin/vers/exercice</code></item>
+                                <item>BaseX : dossier <code>static</code></item>
+                                <item>etc.</item>
+                            </list>
+                        </item>
+                    </list>
                 </div>
                 <div type="slide" subtype="xforms">
-                    <head>L’architecture MVC de XForms</head>
+                    <head>Hello, World!</head>
                     <div type="model">
                         <xf:model>
                             <xf:instance>
@@ -116,10 +198,9 @@ chemin/vers/basex/webapp/static/
                         </xf:model>
                     </div>
                     <div type="content">
-                        <head>L’architecture MVC de XForms</head>
+                        <head>Hello World!</head>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
-                            <![CDATA[
-<?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?>
+<![CDATA[<?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms" lang="fr">
    <head>
       <title>Hello World with XForms</title>
@@ -140,37 +221,26 @@ chemin/vers/basex/webapp/static/
          <xf:label>Résultat : </xf:label>
       </xf:output>
    </body>
-</html>
-                        ]]>
+</html>]]>
                         </egXML>
-                        <div>
+                        <xf:group>
                             <xf:input ref="/data/prenom" incremental="true">
                                 <xf:label>Entrez votre prénom:</xf:label>
                             </xf:input>
-                            <lb/>
+                            <x:br/>
                             <xf:output value="if(prenom[normalize-space(.)!=''], concat('Hello ', prenom, '!'), '')">
                                 <xf:label>
                                     <xf:output value="if(prenom[normalize-space(.)!=''], 'Résultat : ', '')"/>
                                 </xf:label>
                             </xf:output>
-                            <lb/>
+                            <x:br/>
                             <xf:output value="if(prenom[normalize-space(.)!=''], serialize(.), '')">
                                 <xf:label>
                                     <xf:output value="if(prenom[normalize-space(.)!=''], 'Sérialisation : ', '')"/>
                                 </xf:label>
                             </xf:output>
-                        </div>
+                        </xf:group>
                     </div>
-                </div>
-                <div type="slide">
-                    <head>L’architecture MVC de XForms - exemple</head>
-                    <p>Un document XForms est un document XHTML avec :</p>
-                    <list>
-                        <item>un <hi rend="bold">modèle</hi> (<code>&lt;xf:model/&gt;</code>), placé dans l’en-tête HTML (<code>&lt;head/&gt;</code>), contenant les instances de données (<code>&lt;xf:instance/&gt;</code>) ;</item>
-                        <item>La <hi rend="bold">vue</hi> régit l’affichage et la présentation des données. Elle détermine comment les données du modèle sont représentées à l’écran. La vue est placée dans le corps du document (<code>&lt;body/&gt;</code>)</item>
-                        <item>La couche <hi rend="bold">contrôleur</hi> gère les interactions entre la vue et le modèle. Elle orchestre la mise à jour des données en réponse aux actions des utilisateurs et peut exécuter des actions spécifiques comme la soumission des données.</item>
-                    </list>
-                    <p>L’ensemble doit être servi comme un document XML (extension <code>.xml</code> ou <code>.xhtml</code>).</p>
                 </div>
                 <div type="slide">
                     <head>Les mains dans le code</head>
@@ -211,20 +281,18 @@ chemin/vers/basex/webapp/static/
                     <head>Le modèle - sérialisation XML</head>
                     <p>Comment exprimer ce modèle en XML ?</p>
                     <list>
-                        <item>Ouvrir le fichier <code>chemin/vers/basex/static/ethap2025-atelier3-xforms/index.xml</code> dans un éditeur de texte.</item>
+                        <item>Ouvrir le fichier <code>exercice/index.xml</code> dans un éditeur de texte.</item>
                         <item>Ajouter un modèle XForms de la manière suivante :</item>
                     </list>
                     <egXML  xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-                        <![CDATA[
-<head>
-    <title>Ethape 2025 - Atelier 3 XForms</title>
+<![CDATA[<head>
+    <title>PDN 2026 - Atelier XForms</title>
     <xf:model>
         <xf:instance id="carnetAdresses">
             <!-- Mon modèle ici -->
         </xf:instance>
     </xf:model>
-</head>
-                    ]]>
+</head>]]>
                     </egXML>
                     <list>
                         <item>Sérialiser le modèle en XML</item>
@@ -272,24 +340,20 @@ chemin/vers/basex/webapp/static/
                         <head>La vue - les collections - exemple</head>
                         <div rend="column">  
                             <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-                                <![CDATA[
-<xf:instance>
+<![CDATA[<xf:instance>
     <list xmlns="">
         <item/>
         <item/>
     </list>
-</xf:instance>
-                            ]]>
+</xf:instance>]]>
                             </egXML>
                             <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-                                <![CDATA[
-<xf:repeat nodeset="/list/item">
+<![CDATA[<xf:repeat nodeset="/list/item">
     <xf:input ref="." incremental="true">
         <xf:label><xf:output value="concat('item ', position())"/></xf:label>
     </xf:input>
     <br/>
-</xf:repeat>
-                                ]]>
+</xf:repeat>]]>
                             </egXML>
                         </div>
                         <xf:repeat nodeset="/list/item">
@@ -324,8 +388,7 @@ chemin/vers/basex/webapp/static/
                     <div type="content">
                         <head>Actions - exemple</head>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
-                            <![CDATA[
-<xf:repeat nodeset="/list/item">
+<![CDATA[<xf:repeat nodeset="/list/item">
    <xf:input ref="." incremental="true">
       <xf:label>
          <xf:output value="concat('item ', position())"/>
@@ -343,8 +406,7 @@ chemin/vers/basex/webapp/static/
       <xf:insert nodeset="/list/item" position="after" at="last()"/>
       <xf:setvalue ref="/list/item[last()]"/>
    </xf:action>
-</xf:trigger>
-                            ]]>
+</xf:trigger>]]>
                         </egXML>
                         <xf:repeat nodeset="/list/item">
                             <xf:input ref="." incremental="true">
@@ -398,14 +460,12 @@ chemin/vers/basex/webapp/static/
                     <div type="content">
                         <head>Validation - Exemple</head>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-                            <![CDATA[
-<xf:bind nodeset="name" required="true()"/>
+<![CDATA[<xf:bind nodeset="name" required="true()"/>
 <xf:bind nodeset="birth" type="date" constraint=". >= 1690 and . <= 1792"/>
 <xf:bind
     nodeset="age" readonly="true()"
     calculate="number(substring(now(), 1, 4)) - number(substring(../birth, 1, 4))"
-    relevant="../birth[normalize-space(.)!='']"/>
-                        ]]>
+    relevant="../birth[normalize-space(.)!='']"/>]]>
                         </egXML>
                         <xf:group>
                             <xf:input ref="name">
@@ -438,7 +498,7 @@ chemin/vers/basex/webapp/static/
                             <xf:instance>
                                 <greetings xmlns="">Merci à tous !</greetings>
                             </xf:instance>
-                            <xf:submission id="submit" method="put" resource="file:ethap.xml" mediatype="application/xml">
+                            <xf:submission id="submit" method="put" resource="file:greeting.xml" mediatype="application/xml">
                                 <xf:action ev:event="xforms-submit-done">
                                     <xf:message>
                                         <xf:output value="'Données envoyées au serveur : '"/>
@@ -451,9 +511,8 @@ chemin/vers/basex/webapp/static/
                     <div type="content">
                         <head>Soumission - Exemple</head>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
-                            <![CDATA[
-<!-- dans le <xf:model> -->
-<xf:submission id="submit" method="put" resource="file:ethap.xml" mediatype="application/xml">
+<![CDATA[<!-- dans le <xf:model> -->
+<xf:submission id="submit" method="put" resource="file:greeting.xml" mediatype="application/xml">
    <xf:action ev:event="xforms-submit-done">
       <xf:message>
          <xf:output value="'Données envoyées au serveur : '"/>
@@ -465,8 +524,7 @@ chemin/vers/basex/webapp/static/
 <!-- dans le <body/> -->
 <xf:submit>
     <xf:label>Enregistrer</xf:label>
-</xf:submit>
-                        ]]>
+</xf:submit>]]>
                         </egXML>
                         <xf:submit>
                             <xf:label>The End!</xf:label>

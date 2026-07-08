@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xsltforms/xsltforms.xsl" type="text/xsl"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:xf="http://www.w3.org/2002/xforms"
+    xf:bogus="fix/Firefox/namespace/issue"
+    xmlns:ev="http://www.w3.org/2001/xml-events"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xs:bogus="fix/Firefox/namespace/issue"
+    xmlns:pdn="http://pdn2026/ns/1.0"
+    pdn:bogus="fix/Firefox/namespace/issue"
+    lang="fr">
+    <head>
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover" charset="utf8"/>
+        <title>PDN 2026 - Atelier XForms</title>
+    </head>
+    <body>
+        <h1>Carnet d'adresses avec XForms</h1>
+    </body>
+</html>
