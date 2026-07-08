@@ -1,7 +1,7 @@
 <?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:ahn="http://ahn2026/ns/1.0"
       xmlns:ev="http://www.w3.org/2001/xml-events"
       xmlns:file="http://expath.org/ns/file"
+      xmlns:se="http://my-schema-example.org/ns/1.0"
       xmlns:tei="http://www.tei-c.org/ns/1.0"
       xmlns:x="http://www.w3.org/1999/xhtml"
       xmlns:xf="http://www.w3.org/2002/xforms"
@@ -10,7 +10,7 @@
       xf:bogus="fix/Firefox/namespace/issue"
       xs:bogus="fix/Firefox/namespace/issue"
       xlink:bogus="fix/Firefox/namespace/issue"
-      ahn:bogus="fix/Firefox/namespace/issue"
+      se:bogus="fix/Firefox/namespace/issue"
       tei:bogus="fix/Firefox/namespace/issue"
       lang="fr">
    <head>
@@ -24,46 +24,83 @@
       <script src="../assets/js/generateid.js"/>
       <xf:model xmlns="http://www.tei-c.org/ns/1.0">
          <xf:instance>
-            <list xmlns="">
-               <item/>
-               <item/>
-            </list>
+            <person xmlns="">
+               <name/>
+               <birth when=""/>
+               <contact type=""/>
+               <contact type=""/>
+            </person>
          </xf:instance>
       </xf:model>
    </head>
    <body>
       <main class="slide ">
-         <h1 class="">La vue - les collections - exemple</h1>
-         <div>
-            <pre>
-               <code class="language-xml">
+         <h1 class="">Les listes itératives - <code>xf:repeat</code>
+         </h1>
+         <p>Imaginons l’instance suivante :</p>
+         <pre>
+            <code class="language-xml">
 &lt;xf:instance&gt;
-    &lt;list xmlns=""&gt;
-        &lt;item/&gt;
-        &lt;item/&gt;
-    &lt;/list&gt;
+    &lt;person xmlns=""&gt;
+        &lt;name/&gt;
+        &lt;birth when=""/&gt;
+        &lt;contact type=""/&gt;
+        &lt;contact type=""/&gt;
+    &lt;/person&gt;
 &lt;/xf:instance&gt;
-                            </code>
-            </pre>
-            <pre>
-               <code class="language-xml">
-&lt;xf:repeat nodeset="/list/item"&gt;
-    &lt;xf:input ref="." incremental="true"&gt;
-        &lt;xf:label&gt;&lt;xf:output value="concat('item ', position())"/&gt;&lt;/xf:label&gt;
-    &lt;/xf:input&gt;
-    &lt;br/&gt;
+                        </code>
+         </pre>
+         <p>Avec XForms, il est très facile de gérer une séquence d’éléments qui partagent une même structure (ou non d'ailleurs).</p>
+         <p>La balise <code>xf:repeat</code> permet de propager des règles communes à un ensemble de nœuds identifiés par l’attribut <code>@nodeset</code>.</p>
+         <pre>
+            <code class="language-xml">
+&lt;xf:repeat nodeset="contact"&gt;
+    &lt;xf:label&gt;Contact&lt;/xf:label&gt;
+    &lt;xf:select1 ref="@type"&gt;
+        &lt;xf:label&gt;Type&lt;/xf:label&gt;
+        &lt;xf:item&gt;
+            &lt;xf:label&gt;e-mail&lt;/xf:label&gt;
+            &lt;xf:value&gt;email&lt;/xf:value&gt;
+        &lt;/xf:item&gt;
+        &lt;xf:item&gt;
+            &lt;xf:label&gt;téléphone&lt;/xf:label&gt;
+            &lt;xf:value&gt;phone&lt;/xf:value&gt;
+        &lt;/xf:item&gt;
+    &lt;/xf:select1&gt;
+    &lt;xf:input ref="."/&gt;
 &lt;/xf:repeat&gt;
-                            </code>
-            </pre>
-         </div>
-         <xf:repeat xmlns="http://www.tei-c.org/ns/1.0" nodeset="/list/item">
-            <xf:input ref="." incremental="true">
-               <xf:label>
-                  <xf:output value="concat('item ', position())"/>
-               </xf:label>
-            </xf:input>
-            <lb/>
-         </xf:repeat>
+                        </code>
+         </pre>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:repeat nodeset="contact">
+               <xf:label>Contact</xf:label>
+               <xf:select1 ref="@type">
+                  <xf:label>Type</xf:label>
+                  <xf:item>
+                     <xf:label>e-mail</xf:label>
+                     <xf:value>email</xf:value>
+                  </xf:item>
+                  <xf:item>
+                     <xf:label>téléphone</xf:label>
+                     <xf:value>phone</xf:value>
+                  </xf:item>
+               </xf:select1>
+               <xf:input ref="."/>
+            </xf:repeat>
+         </xf:group>
+         <p>À l'intérieur d’un <code>xf:repeat</code> on hérite du <strong>contexte</strong> défini par l’attribut <code>@nodeset</code>. On indique donc bien :</p>
+         <pre>
+            <code class="language-xml">
+&lt;xf:select1 ref="@type"/&gt;
+                        </code>
+         </pre>
+         <p>et non</p>
+         <pre>
+            <code class="language-xml">
+&lt;xf:select1 ref="contact/@type"/&gt;
+                        </code>
+         </pre>
+         <p>Ceci est généralement vrai partout dans un document XForms : les expressions utilisent le contexte fourni par l'élément parent.</p>
       </main>
       <script>hljs.highlightAll();</script>
    </body>

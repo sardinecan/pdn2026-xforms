@@ -33,9 +33,9 @@
                 </div>
                 <div type="slide">
                     <head>Objectifs</head>
-                    <p>À la fin de cette formation, savoir :</p>
+                    <p>À la fin de cet atelier, savoir :</p>
                     <list>
-                        <item>Déployer une application XForms et maîtriser l’architecture MVC (<emph>Modèle Vue Contrôleur</emph>)</item>
+                        <item>déployer une application XForms et maîtriser l’architecture MVC (<emph>Modèle — Vue — Contrôleur</emph>)</item>
                         <item>déclarer des instances XML ;</item>
                         <item>interagir avec le modèle de données ;</item>
                         <item>contrôler et valider ses données ;</item>
@@ -43,7 +43,7 @@
                     </list>
                     <p><hi rend="bold">Comment ?</hi></p>
                     <list>
-                        <item>ensemble ;)</item>
+                        <item>Ensemble ;)</item>
                     </list>
                     <p><hi rend="bold">Prérequis</hi> : connaissance des langages XHTML, XPath et XML.</p>
                 </div>
@@ -62,38 +62,70 @@
                 <div type="slide">
                     <head>Historique de XForms</head>
                     <list>
-                        <item><ref target="https://www.w3.org/TR/html40/">HTML 4.0</ref> (décembre 1997) — dissolution du <emph>HTML Working Group</emph></item>
-                        <item><ref target="https://www.w3.org/TR/1998/REC-xml-19980210">XML 1.0</ref> (10 février 1998) — workshop <emph>Shaping the Future of HTML</emph></item>
+                        <item><ref target="https://www.w3.org/TR/html40/">HTML 4.0</ref> et dissolution du <emph>HTML Working Group</emph> — décembre 1997</item>
+                        <item><ref target="https://www.w3.org/TR/1998/REC-xml-19980210">XML 1.0</ref> — 10 février 1998</item>
+                        <item>
+                            <ref target="https://www.w3.org/MarkUp/future/">workshop <emph>Shaping the Future of HTML</emph></ref> — mai 1998
+                            <quote>
+                                <p>In discussions, it was agreed that <hi rend="bold">further extending HTML 4.0 would be difficult</hi>, as would converting 4.0 to be an XML application. The proposed way to break free of these restrictions is to <hi rend="bold">make a fresh start with the next generation of HTML based upon a suite of XML tag-sets</hi>. The workshop expressed a need for a better match to database and workflow applications, and for the widely disparate capabilities of small/mobile devices. <hi rend="bold">Modularizing HTML will provide the flexibility needed for this</hi>.</p>
+                            </quote>
+                        </item>
                     </list>
-                    <quote>
-                        <p>In discussions, it was agreed that further extending HTML 4.0 would be difficult, as would converting 4.0 to be an XML application. The proposed way to break free of these restrictions is to make a fresh start with the next generation of HTML based upon a suite of XML tag-sets. The workshop expressed a need for a better match to database and workflow applications, and for the widely disparate capabilities of small/mobile devices. Modularizing HTML will provide the flexibility needed for this. </p>
-                    </quote>
                     <list>
-                        <item><ref target="https://www.w3.org/TR/1998/WD-html-in-xml-19981205/">Working Draft <emph>reformulated HTML in XML</emph></ref> (5 décembre 1998) (début du travail sur XHTML)</item>
-                        <item><ref target="https://www.w3.org/TR/1999/WD-xhtml-forms-req-19990830">First Draft <emph>XHTML Extended Forms</emph></ref> (30 août 1999) — (début du travail sur XForms)</item>
+                        <item><ref target="https://www.w3.org/TR/1998/WD-html-in-xml-19981205/">Working Draft <emph>reformulated HTML in XML</emph></ref> (début du travail sur XHTML) — 5 décembre 1998</item>
+                        <item>
+                            <ref target="https://www.w3.org/TR/1999/WD-xhtml-forms-req-19990830">First Draft <emph>XHTML Extended Forms</emph></ref> (début du travail sur XForms) — 30 août 1999
+                            <quote>
+                                <p>After careful consideration, the HTML Working Group has decided that <hi rend="bold">the goals for the next generation of forms are incompatible with preserving backwards compatibility with browsers designed for earlier versions of HTML</hi>. It is our objective to provide a clean new forms model ("XHTML Extended Forms") based on a set of well-defined requirements. The requirements described in this document are based on experience with a very broad spectrum of form applications.</p>
+                            </quote>
+                        </item>
                     </list>
-                    <quote>
-                        <p>After careful consideration, the HTML Working Group has decided that the goals for the next generation of forms are incompatible with preserving backwards compatibility with browsers designed for earlier versions of HTML. It is our objective to provide a clean new forms model ("XHTML Extended Forms") based on a set of well-defined requirements. The requirements described in this document are based on experience with a very broad spectrum of form applications.</p>
-                    </quote>
                     <list>
-                        <item><ref target="https://www.w3.org/TR/2001/REC-xhtml11-20010531/">XHTML 1.1</ref> (mai 2001) — suppression de l’appendix C</item>
+                        <item><ref target="https://www.w3.org/TR/2000/REC-xhtml1-20000126/">XHTML 1.0</ref> (appendix C) — janvier 2000</item>
+                        <!-- permet de publier des pages XHTML avec le type mime text/html -->
+                        <item><ref target="https://www.w3.org/TR/2001/REC-xhtml11-20010531/">XHTML 1.1</ref> (suppression de l’appendix C) — mai 2001</item>
                         <!--<item><ref target="http://www.w3.org/TR/xhtml-forms-req">XForms Requirements</ref> (4 avril 2001)</item>-->
                         <item rend="soft"><ref target="http://www.w3.org/TR/xhtml2">XHTML 2</ref> (Working Draft 2002, Working Group Note 2010)</item>
-                        <item><ref target="http://www.w3.org/TR/2003/REC-xforms-20031014/">XForms 1.0</ref> (octobre 2003)</item>
+                        <item><ref target="http://www.w3.org/TR/2003/REC-xforms-20031014/">XForms 1.0</ref> — octobre 2003</item>
                         <!--<item><ref target="http://www.w3.org/TR/xml-events">XML Events</ref> (2003)</item>-->
-                        <item><ref target="https://www.w3.org/2004/04/webapps-cdf-ws/"><emph>Workshop on Web Applications and Compound Documents</emph></ref> (juin 2004)</item>
+                        <item>
+                            <ref target="https://www.w3.org/2004/04/webapps-cdf-ws/">W3C <emph>Workshop on Web Applications and Compound Documents</emph></ref> — juin 2004
+                            <quote>
+                                <p>At present, W3C <hi rend="bold">does not intend to put any resources into the third straw-poll topic</hi>: extensions to HTML and CSS for Web Applications, other than technologies being developed under the charter of current W3C Working Groups.</p>
+                            </quote>
+                        </item>
                         <!-- un sondage est organisé pour savoir si le W3C devrait étendre HTML et CSS pour les web app => refus du W3C qui préfère miser sur XML (documents composés)
                         Faced with this decision, the people who had proposed evolving HTML and HTML forms had only two choices: 
                         give up, or continue their work outside of the W3C. They chose the latter and registered the whatwg.org domain, 
                         and in June 2004, the WHAT Working Group was born. 
                         -->
-                        <item rend="soft">Création du WHATWG (juin 2004…)</item>
-                        <item><ref target="http://www.w3.org/TR/2009/REC-xforms-20091020/">XForms 1.1</ref> (2009)</item>
+                        <item rend="soft">
+                            Création du <ref target="https://whatwg.org/"><emph>Web Hypertext Application Technology Working Group</emph></ref> (WHATWG) — juin 2004…
+                            <quote>
+                                <p>The WHATWG was founded by individuals of Apple, the Mozilla Foundation, and Opera Software in 2004, after a W3C workshop. Apple, Mozilla and Opera were becoming increasingly concerned about <hi rend="bold">the W3C’s direction with XHTML, lack of interest in HTML, and apparent disregard for the needs of real-world web developers</hi>. So, in response, these organisations set out with a mission to address these concerns and the Web Hypertext Application Technology Working Group was born</p>
+                            </quote>
+                        </item>
+                    </list>
+                    <list>
+                        <item><ref target="http://www.w3.org/TR/2009/REC-xforms-20091020/">XForms 1.1</ref> — 2009</item>
                         <!-- XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, 
                             où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle. -->
-                        <item rend="soft">Non renouvellement du groupe de travail sur XHTML 2 par le W3C (2009)</item>
+                        <item rend="soft">Non renouvellement du groupe de travail sur XHTML 2 par le W3C — 2009</item>
                         <!-- victoire des éditeurs de navigateur et de HTML 5 -->
-                        <item><ref target="https://www.w3.org/community/xformsusers/wiki/XForms_2.0">XForms 2</ref> (en cours depuis 2012)</item>
+                        <item><ref target="https://www.w3.org/community/xformsusers/wiki/XForms_2.0">XForms 2</ref> — en cours depuis 2012</item>
+                    </list>
+                </div>
+                <div type="slide">
+                    <head>Implémentations</head>
+                    <p>XForms est un dialecte XML spécialisé dans la création de formulaires web standardisé par le W3C à partir de 2006. Il s’appuie sur une architecture Modèle - Vue - Contrôleur (MVC). En distinguant fond et forme, cette technologie offre de nombreux avantages en termes de réutilisation des formulaires, de compatibilité avec les différents types de périphériques (ordinateurs, téléphones, tablettes, etc.), et d’accessibilité. Plus qu’un simple langage de formulaire, dans sa version 1.1 XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle.</p>
+                    <p>La création de formulaires avec XForms permet d’éditer des instances XML directement dans un navigateur, tout en embarquant des fonctionnalités avancées propres aux technologies XML. Elle constitue donc une solution de choix pour faciliter l’édition de documents XML. Elle présente ainsi un intérêt particulier pour les ingénieurs et les chercheurs qui souhaitent travailler dans l’environnement XML. En effet, XForms facilite la mise en place de formulaires dynamiques et très complexes, comportant par exemple des répétitions, des contrôles sur les valeurs ou des règles de contraintes avancées relativement rapidement.</p>
+                    <p><hi rend="bold">Malgré des qualités indéniables, cette recommandation du W3C n’a toutefois jamais été prise en charge par les navigateurs et nécessite donc l’utilisation d’un client pour s’exécuter. Pour cette leçon, nous utiliserons le client <emph>open source</emph> <ref target="https://github.com/AlainCouthures/declarative4all">XSLTForms</ref> développé par Alain Couthures.</hi></p>
+                    <p>Il existe d’autres implémentations, plus ou moins conformes au standard (liste non exhaustive) :</p>
+                    <list>
+                        <item><ref target="https://enketo.org/">Enketo</ref></item>
+                        <item><ref target="https://www.orbeon.com/fr/">Orbeon</ref></item>
+                        <item><ref target="https://github.com/betterFORM/betterFORM">betterForm</ref></item>
+                        <item><ref target="https://jinntec.github.io/Fore/doc/index.html">Fore</ref> (le plus éloigné du standard)</item>
                     </list>
                 </div>
                 <div type="slide">
@@ -120,27 +152,8 @@
                         <graphic url="../assets/images/arch2.png"/>
                     </figure>
                 </div>
-                <!--<div type="slide">
-                    <head>XForms</head>
-                    <p>XForms est un dialecte XML spécialisé dans la création de formulaires web standardisé par le W3C à partir de 2006. Il s’appuie sur une architecture Modèle - Vue - Contrôleur (MVC). En distinguant fond et forme, cette technologie offre de nombreux avantages en termes de réutilisation des formulaires, de compatibilité avec les différents types de périphériques (ordinateurs, téléphones, tablettes, etc.), et d’accessibilité. Plus qu’un simple langage de formulaire, dans sa version 1.1 XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle.</p>
-                    <p>La création de formulaires avec XForms permet d’éditer des instances XML directement dans un navigateur, tout en embarquant des fonctionnalités avancées propres aux technologies XML. Elle constitue donc une solution de choix pour faciliter l’édition de documents XML. Elle présente ainsi un intérêt particulier pour les ingénieurs et les chercheurs qui souhaitent travailler dans l’environnement XML. En effet, XForms facilite la mise en place de formulaires dynamiques et très complexes, comportant par exemple des répétitions, des contrôles sur les valeurs ou des règles de contraintes avancées relativement rapidement.</p>
-                    <p>Malgré des qualités indéniables, cette recommandation du W3C n’a toutefois jamais été prise en charge par les navigateurs et nécessite donc l’utilisation d’un client pour s’exécuter. Pour cette leçon, nous utiliserons le client open source XSLTForms développé par Alain Couthures.</p>
-                </div>-->
                 <div type="slide">
-                    <head>Implémentations</head>
-                    <p>XForms est un dialecte XML spécialisé dans la création de formulaires web standardisé par le W3C à partir de 2006. Il s’appuie sur une architecture Modèle - Vue - Contrôleur (MVC). En distinguant fond et forme, cette technologie offre de nombreux avantages en termes de réutilisation des formulaires, de compatibilité avec les différents types de périphériques (ordinateurs, téléphones, tablettes, etc.), et d’accessibilité. Plus qu’un simple langage de formulaire, dans sa version 1.1 XForms est devenu un langage Turing-complet, qui adopte un modèle de programmation déclaratif, où l’on s’attache à décrire ce que l’on souhaite faire plutôt que comment, et capable de soutenir le développement d’applications à grande échelle.</p>
-                    <p>La création de formulaires avec XForms permet d’éditer des instances XML directement dans un navigateur, tout en embarquant des fonctionnalités avancées propres aux technologies XML. Elle constitue donc une solution de choix pour faciliter l’édition de documents XML. Elle présente ainsi un intérêt particulier pour les ingénieurs et les chercheurs qui souhaitent travailler dans l’environnement XML. En effet, XForms facilite la mise en place de formulaires dynamiques et très complexes, comportant par exemple des répétitions, des contrôles sur les valeurs ou des règles de contraintes avancées relativement rapidement.</p>
-                    <p><hi rend="bold">Malgré des qualités indéniables, cette recommandation du W3C n’a toutefois jamais été prise en charge par les navigateurs et nécessite donc l’utilisation d’un client pour s’exécuter. Pour cette leçon, nous utiliserons le client <emph>open source</emph> <ref target="https://github.com/AlainCouthures/declarative4all">XSLTForms</ref> développé par Alain Couthures.</hi></p>
-                    <p>Il existe d’autres implémentations, plus ou moins conformes au standard (liste non exhaustive) :</p>
-                    <list>
-                        <item><ref target="https://enketo.org/">Enketo</ref></item>
-                        <item><ref target="https://www.orbeon.com/fr/">Orbeon</ref></item>
-                        <item><ref target="https://github.com/betterFORM/betterFORM">betterForm</ref></item>
-                        <item><ref target="https://jinntec.github.io/Fore/doc/index.html">Fore</ref> (le plus éloigné du standard)</item>
-                    </list>
-                </div>
-                <div type="slide">
-                    <head>Structure</head>
+                    <head><emph>Compound Document</emph></head>
                     <p>Un document XForms est un document XHTML avec :</p>
                     <list>
                         <item>un <hi rend="bold">modèle</hi> (<code>&lt;xf:model/&gt;</code>), placé dans l’en-tête HTML (<code>&lt;head/&gt;</code>), contenant les instances de données (<code>&lt;xf:instance/&gt;</code>) ;</item>
@@ -173,7 +186,7 @@
                 <div type="slide">
                     <head><emph>Get Started!</emph></head>
                     <list>
-                        <item>Télécharger et décompresser l’archive <ref target="https://github.com/sardinecan/ethap2025-atelier3-xforms/releases/download/exercice/exercice.zip"><code>exercice.zip</code></ref></item>
+                        <item>Télécharger et décompresser l’archive <code>exercice.zip</code> <ref target="https://github.com/sardinecan/pdn2026-xforms/releases/download/exercice/exercice.zip"><code>&lt;https://github.com/sardinecan/pdn2026-xforms/releases&gt;</code></ref></item>
                         <item>
                             Les formulaires XForms doivent être rendus accessibles par un serveur
                             <list>
@@ -298,201 +311,420 @@
                         <item>Sérialiser le modèle en XML</item>
                     </list>
                 </div>
-                <div type="slide">
-                    <head>La vue - les contrôles simples</head>
-                    <p>XForms propose plusieurs contrôles de formulaire pour interagir avec les données</p>
-                    <list>
-                        <item>champ texte (<code>&lt;xf:input/&gt;</code>) ;</item>
-                        <item>zone de texte (<code>&lt;xf:textarea/&gt;</code>) ;</item>
-                        <item>liste à choix unique (<code>&lt;xf:select1/&gt;</code>) ;</item>
-                        <item>case à cocher (<code>&lt;xf:select/&gt;</code>) ;</item>
-                        <item>label (<code>&lt;xf:label/&gt;</code>) ;</item>
-                        <item>groupe contextuel (<code>&lt;xf:group/&gt;</code>)</item>
-                        <item>sortie textuelle (<code>&lt;xf:output/&gt;</code>) ;</item>
-                        <item>bouton (<code>&lt;xf:trigger/&gt;</code>)</item>
-                    </list>
-                    <p>Ces contrôles sont reliés à une instance par l’intermédiaire d’un attribut <code>@ref</code> prenant pour valeur un chemin <code>XPath</code>.</p>
-                    <!--
-                - Faire le champ nom ensemble
-                - faire un output serialize pour montrer la magie XForms
-                - les laisser faire avec date naissance et l’adresse avec addrLine[1]
-                - puis blocage avec les téléphones
-            -->
-                </div>
-                <div type="slide">
-                    <head>La vue - les collections</head>
-                    <p>Avec XForms, il est très facile de gérer une collection d’éléments qui partagent une même structure.</p>
-                    <p>La balise <code>&lt;xf:repeat/&gt;</code> permet de propager des règles communes à un ensemble de nœuds identifiés par l’attribut <code>@nodeset</code>.</p>
-                </div>
                 <div type="slide" subtype="xforms">
-                    <head>Les collections - exemple</head>
+                    <head>Champs texte - xf:input</head>
                     <div type="model">
                         <xf:model>
                             <xf:instance>
-                                <list xmlns="">
-                                    <item/>
-                                    <item/>
-                                </list>
+                                <data xmlns="">
+                                    <name>Victor Hugo</name>
+                                    <birth when="1802"/>
+                                </data>
                             </xf:instance>
+                            <!--<xf:bind nodeset="age" type="integer"/>
+                            <xf:bind nodeset="birth" type="date"/>-->
                         </xf:model>
                     </div>
                     <div type="content">
-                        <head>La vue - les collections - exemple</head>
-                        <div rend="column">  
-                            <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-<![CDATA[<xf:instance>
-    <list xmlns="">
-        <item/>
-        <item/>
-    </list>
-</xf:instance>]]>
-                            </egXML>
-                            <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
-<![CDATA[<xf:repeat nodeset="/list/item">
-    <xf:input ref="." incremental="true">
-        <xf:label><xf:output value="concat('item ', position())"/></xf:label>
-    </xf:input>
-    <br/>
-</xf:repeat>]]>
-                            </egXML>
-                        </div>
-                        <xf:repeat nodeset="/list/item">
-                            <xf:input ref="." incremental="true">
-                                <xf:label><xf:output value="concat('item ', position())"/></xf:label>
-                            </xf:input>
-                            <lb/>
-                        </xf:repeat>
-                    </div>
-                </div>
-                <div type="slide">
-                    <head>Contrôleur - Actions</head>
-                    <p>Les actions font partie de la couche contrôleur de XForms. Fondées sur les <ref target="https://www.w3.org/TR/2003/REC-xml-events-20031014/">XML Events</ref>,  ces actions peuvent être déclenchées en réponse à des évènements (clic sur un bouton, sélection, mise à jour d’une valeur, etc.)</p>
-                    <list>
-                        <item>Insérer : <code>&lt;insert/&gt;</code></item>
-                        <item>Supprimer : <code>&lt;delete/&gt;</code></item>
-                        <item>Mise à jour de valeur : <code>&lt;setvalue/&gt;</code></item>
-                        <item>Actionner : <code>&lt;action/&gt;</code></item>
-                    </list>
-                </div>
-                <div type="slide" subtype="xforms">
-                    <head>Contrôleur - Actions - exemple</head>
-                    <div type="model">
-                        <xf:model>
-                            <xf:instance>
-                                <list xmlns="">
-                                    <item/>
-                                </list>
-                            </xf:instance>
-                        </xf:model>
-                    </div>
-                    <div type="content">
-                        <head>Actions - exemple</head>
+                        <head>Champs texte - <code>xf:input</code></head>
+                        <p>Avec XForms, on parle plutôt de <hi rend="bold">contrôles</hi> que de champs de formulaire.</p>
+                        <p>Le contrôle <code>xf:input</code> correspond, globalement, au champ texte. Ce type de contrôle est placé dans le corps du document XHTML (<code>body</code>). On le relie à un nœud d’une instance par l’intermédiaire d’un attribut <code>@ref</code> et d’une expression XPath.</p>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
-<![CDATA[<xf:repeat nodeset="/list/item">
-   <xf:input ref="." incremental="true">
-      <xf:label>
-         <xf:output value="concat('item ', position())"/>
-         <xf:trigger ref="self::item[parent::list[count(item) > 1]]">
+<![CDATA[<xf:input ref="name">
+    <xf:label>Nom</xf:label>
+</xf:input>
+<xf:input ref="birth/@when">
+    <xf:label>Date de naissance</xf:label>
+</xf:input>]]>
+                        </egXML>
+                        <xf:group>
+                            <xf:output value="serialize(.)"/>
+                            <x:br/>
+                            <xf:input ref="name">
+                                <xf:label>Nom</xf:label>
+                            </xf:input>
+                            <x:br/>
+                            <xf:input ref="birth/@when">
+                                <xf:label>Date de naissance</xf:label>
+                            </xf:input>
+                        </xf:group>
+                        <p>Par défaut, un champ met à jour l’instance lorsqu’on le quitte, mais ce comportement peut être modifié avec l’utilisation de l'attribut <code>@incremental="true"</code>. L’instance se mettra à jour au fur et à mesure que l’on frappe sur son clavier :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
+<![CDATA[<xf:input ref="name" incremental="true">
+    <xf:label>Nom</xf:label>
+</xf:input>
+<xf:input ref="birth/@when" incremental="true">
+    <xf:label>Date de naissance</xf:label>
+</xf:input>]]>
+                        </egXML>
+                        <xf:group>
+                            <xf:output value="serialize(.)"/>
+                            <x:br/>
+                            <xf:input ref="name" incremental="true">
+                                <xf:label>Nom</xf:label>
+                            </xf:input>
+                            <x:br/>
+                            <xf:input ref="birth/@when" incremental="true">
+                                <xf:label>Date de naissance</xf:label>
+                            </xf:input>
+                        </xf:group>
+                    </div>
+                </div>
+                <div type="slide" subtype="xforms">
+                    <head>Listes de choix - xf:select &amp; xf:select1</head>
+                    <!-- @todo ajouter xf:copy -->
+                    <div type="model">
+                        <xf:model>
+                            <xf:instance>
+                                <person xmlns="">
+                                    <name/>
+                                    <birth when=""/>
+                                    <address>
+                                        <street/>
+                                        <zipcode/>
+                                        <city/>
+                                    </address>
+                                    <contact type=""/>
+                                </person>
+                            </xf:instance>
+                        </xf:model>
+                    </div>
+                    <div type="content">
+                        <head>Listes de choix - <code>xf:select</code> &amp; <code>xf:select1</code></head>
+                        <p>Ces deux éléments permettent de proposer à l’utilisateur de choisir parmi un ensemble de valeurs prédéfinies :</p>
+                        <list>
+                            <item><code>xf:select</code> : choix multiple</item>
+                            <item><code>xf:select1</code> : choix unique</item>
+                        </list>
+                        <p>Concernant leur mise en place, <code>xf:select</code> et <code>xf:select1</code> sont tout-à-fait similaires :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:select1 ref="contact/@type">
+    <xf:label>Type de contact</xf:label>
+    <xf:item>
+        <xf:label>e-mail</xf:label>
+        <xf:value>email</xf:value>
+    </xf:item>
+    <xf:item>
+        <xf:label>téléphone</xf:label>
+        <xf:value>phone</xf:value>
+    </xf:item>
+</xf:select1>]]>
+                        </egXML>
+                        <p>Chaque item de la liste est placé dans un élément <code>xf:item</code> comprenant un label (<code>xf:label</code>) et une valeur (<code>xf:value</code>) qui sera insérée dans l’instance. Dans le cas d’un champ à choix multiple, une <hi rend="bold">espace</hi> est utilisée comme séparateur entre les valeurs… qui ne doivent donc pas en contenir !</p>
+                        <p>Ces champs peuvent s’afficher de 3 manières différentes :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:select1 ref="contact/@type" appearance="full"/>
+<xf:select1 ref="contact/@type" appearance="compact"/>
+<xf:select1 ref="contact/@type" appearance="minimal"/>]]>
+                        </egXML>
+                        <xf:group>
+                            <xf:select1 ref="contact/@type" appearance="minimal">
+                                <xf:label>Type de contact</xf:label>
+                                <xf:item>
+                                    <xf:label>e-mail</xf:label>
+                                    <xf:value>email</xf:value>
+                                </xf:item>
+                                <xf:item>
+                                    <xf:label>téléphone</xf:label>
+                                    <xf:value>phone</xf:value>
+                                </xf:item>
+                            </xf:select1>
+                            <xf:select1 ref="contact/@type" appearance="compact">
+                                <xf:label>Type de contact</xf:label>
+                                <xf:item>
+                                    <xf:label>e-mail</xf:label>
+                                    <xf:value>email</xf:value>
+                                </xf:item>
+                                <xf:item>
+                                    <xf:label>téléphone</xf:label>
+                                    <xf:value>phone</xf:value>
+                                </xf:item>
+                            </xf:select1>
+                            <xf:select1 ref="contact/@type" appearance="full">
+                                <xf:label>Type de contact</xf:label>
+                                <xf:item>
+                                    <xf:label>e-mail</xf:label>
+                                    <xf:value>email</xf:value>
+                                </xf:item>
+                                <xf:item>
+                                    <xf:label>téléphone</xf:label>
+                                    <xf:value>phone</xf:value>
+                                </xf:item>
+                            </xf:select1>
+                        </xf:group>
+                        
+                    </div>
+                </div>
+                <div type="slide" subtype="xforms">
+                    <head>Les listes itératives - xf:repeat</head>
+                    <div type="model">
+                        <xf:model>
+                            <xf:instance>
+                                <person xmlns="">
+                                    <name/>
+                                    <birth when=""/>
+                                    <contact type=""/>
+                                    <contact type=""/>
+                                </person>
+                            </xf:instance>
+                        </xf:model>
+                    </div>
+                    <div type="content">
+                        <head>Les listes itératives - <code>xf:repeat</code></head>
+                        <p>Imaginons l’instance suivante :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:instance>
+    <person xmlns="">
+        <name/>
+        <birth when=""/>
+        <contact type=""/>
+        <contact type=""/>
+    </person>
+</xf:instance>]]>
+                        </egXML>
+                        <p>Avec XForms, il est très facile de gérer une séquence d’éléments qui partagent une même structure (ou non d'ailleurs).</p>
+                        <p>La balise <code>xf:repeat</code> permet de propager des règles communes à un ensemble de nœuds identifiés par l’attribut <code>@nodeset</code>.</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:repeat nodeset="contact">
+    <xf:label>Contact</xf:label>
+    <xf:select1 ref="@type">
+        <xf:label>Type</xf:label>
+        <xf:item>
+            <xf:label>e-mail</xf:label>
+            <xf:value>email</xf:value>
+        </xf:item>
+        <xf:item>
+            <xf:label>téléphone</xf:label>
+            <xf:value>phone</xf:value>
+        </xf:item>
+    </xf:select1>
+    <xf:input ref="."/>
+</xf:repeat>]]>
+                        </egXML>
+                        <xf:group xmlns:xf="http://www.w3.org/2002/xforms">
+                            <xf:repeat nodeset="contact">
+                                <xf:label>Contact</xf:label>
+                                <xf:select1 ref="@type">
+                                    <xf:label>Type</xf:label>
+                                    <xf:item>
+                                        <xf:label>e-mail</xf:label>
+                                        <xf:value>email</xf:value>
+                                    </xf:item>
+                                    <xf:item>
+                                        <xf:label>téléphone</xf:label>
+                                        <xf:value>phone</xf:value>
+                                    </xf:item>
+                                </xf:select1>
+                                <xf:input ref="."/>
+                            </xf:repeat>
+                        </xf:group>
+                        <p>À l'intérieur d’un <code>xf:repeat</code> on hérite du <hi rend="bold">contexte</hi> défini par l’attribut <code>@nodeset</code>. On indique donc bien :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:select1 ref="@type"/>]]>
+                        </egXML>
+                        <p>et non</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
+<![CDATA[<xf:select1 ref="contact/@type"/>]]>
+                        </egXML>
+                        <p>Ceci est généralement vrai partout dans un document XForms : les expressions utilisent le contexte fourni par l'élément parent.</p>
+                    </div>
+                </div>
+                <div type="slide" subtype="xforms">
+                    <head>Événements et actions - ev:event &amp; xf:action</head>
+                    <div type="model">
+                        <xf:model>
+                            <xf:instance>
+                                <person xmlns="">
+                                    <name/>
+                                    <birth when=""/>
+                                    <contact type=""/>
+                                </person>
+                            </xf:instance>
+                        </xf:model>
+                    </div>
+                    <div type="content">
+                        <head>Événements et actions - <code>ev:event</code> &amp; <code>xf:action</code></head>
+                        <p>Les actions font partie de la couche contrôleur de XForms. Fondées sur les <ref target="https://www.w3.org/TR/2003/REC-xml-events-20031014/">XML Events</ref>, ces actions peuvent être déclenchées en réponse à des événements (clic sur un bouton, sélection, mise à jour d’une valeur, etc.)</p>
+                        <list>
+                            <item>Insérer : <code>&lt;insert/&gt;</code></item>
+                            <item>Supprimer : <code>&lt;delete/&gt;</code></item>
+                            <item>Mise à jour de valeur : <code>&lt;setvalue/&gt;</code></item>
+                            <item>Actionner : <code>&lt;action/&gt;</code></item>
+                            <item>Et beaucoup d’autres !</item>
+                        </list>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
+<![CDATA[<xf:repeat nodeset="contact" id="contact">
+    <xf:label>
+        Contact <xf:output value="position()"/>
+        <xf:trigger ref="self::contact[parent::*[count(contact) &gt; 1]]">
             <xf:label>-</xf:label>
-            <xf:delete nodeset="." ev:event="DOMActivate" if="count(/list/item) > 1"/>
-         </xf:trigger>
-      </xf:label>
-   </xf:input>
-   <br/>
+            <xf:delete nodeset="." ev:event="DOMActivate" if="parent::*[count(contact) &gt; 1]"/>
+        </xf:trigger>
+    </xf:label>
+    <xf:select1 ref="@type"/>
+    <xf:input ref="."/>
+    <xf:trigger>
+        <xf:label>+</xf:label>
+        <xf:action ev:event="DOMActivate">
+            <xf:insert nodeset="." at="index('contact')" position="after"/>
+            <xf:setvalue ref="//contact[index('contact')]/@*"/>
+            <xf:setvalue ref="//contact[index('contact')]"/>
+        </xf:action>
+    </xf:trigger>
 </xf:repeat>
 <xf:trigger>
-   <xf:label>+</xf:label>
-   <xf:action ev:event="DOMActivate">
-      <xf:insert nodeset="/list/item" position="after" at="last()"/>
-      <xf:setvalue ref="/list/item[last()]"/>
-   </xf:action>
+    <xf:label>+</xf:label>
+    <xf:action ev:event="DOMActivate">
+        <xf:insert nodeset="contact" position="last()"/>
+        <xf:setvalue ref="//contact[last()]/@*"/>
+        <xf:setvalue ref="//contact[last()]"/>
+    </xf:action>
 </xf:trigger>]]>
                         </egXML>
-                        <xf:repeat nodeset="/list/item">
-                            <xf:input ref="." incremental="true">
+                        <xf:group>
+                            <xf:repeat nodeset="contact" id="contact">
                                 <xf:label>
-                                    <xf:output value="concat('item ', position())"/>
-                                    <xf:trigger ref="self::item[parent::list[count(item) &gt; 1]]">
+                                    Contact <xf:output value="position()"/>
+                                    <xf:trigger ref="self::contact[parent::*[count(contact) &gt; 1]]">
                                         <xf:label>-</xf:label>
-                                        <xf:delete nodeset="." ev:event="DOMActivate" if="count(/list/item) &gt; 1"/>
+                                        <xf:delete nodeset="." ev:event="DOMActivate" if="parent::*[count(contact) &gt; 1]"/>
                                     </xf:trigger>
                                 </xf:label>
-                            </xf:input>
-                            <lb/>
-                        </xf:repeat>
-                        <xf:trigger>
-                            <xf:label>+</xf:label>
-                            <xf:action ev:event="DOMActivate">
-                                <xf:insert nodeset="/list/item" position="after" at="last()"/>
-                                <xf:setvalue ref="/list/item[last()]"/>
-                            </xf:action>
-                        </xf:trigger>
+                                <xf:select1 ref="@type">
+                                    <xf:label>Type</xf:label>
+                                    <xf:item>
+                                        <xf:label>e-mail</xf:label>
+                                        <xf:value>email</xf:value>
+                                    </xf:item>
+                                    <xf:item>
+                                        <xf:label>téléphone</xf:label>
+                                        <xf:value>phone</xf:value>
+                                    </xf:item>
+                                </xf:select1>
+                                <xf:input ref="."/>
+                                <xf:trigger>
+                                    <xf:label>+</xf:label>
+                                    <xf:action ev:event="DOMActivate">
+                                        <xf:insert nodeset="." at="index('contact')" position="after"/>
+                                        <xf:setvalue ref="//contact[index('contact')]/@*"/>
+                                        <xf:setvalue ref="//contact[index('contact')]"/>
+                                    </xf:action>
+                                </xf:trigger>
+                            </xf:repeat>
+                            <xf:trigger>
+                                <xf:label>+</xf:label>
+                                <xf:action ev:event="DOMActivate">
+                                    <xf:insert nodeset="contact" position="last()"/>
+                                    <xf:setvalue ref="//contact[last()]/@*"/>
+                                    <xf:setvalue ref="//contact[last()]"/>
+                                </xf:action>
+                            </xf:trigger>
+                        </xf:group>
                     </div>
                 </div>
-                <div type="slide">
-                    <head>Contrôleur - Validation</head>
-                    <p>XForms propose bien évidemment des fonctionnalités avancées pour contraindre les données :</p>
-                    <p>Ces contraintes doivent être déclarées dans le <code>&lt;xf:model/&gt;</code> à l’aide de la balise <code>&lt;xf:bind/&gt;</code></p>
-                    <list>
-                        <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-required">champs requis</ref> : <code>@required</code></item>
-                        <item><ref target="https://www.w3.org/TR/xforms11/#model-using">types XML</ref> : <code>@type</code></item>
-                        <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-constraint">contrainte</ref> : <code>@constraint</code></item>
-                        <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-calculate">valeur calculée</ref> : <code>@calculate</code></item>
-                    </list>
-                </div>
                 <div type="slide" subtype="xforms">
-                    <head>Contrôleur - Validation - exemple</head>
+                    <head>Validation</head>
                     <div type="model">
-                        <head>Validation - Exemple</head>
+                        <head>Validation</head>
                         <xf:model>
                             <xf:instance>
                                 <person xmlns="">
                                     <name/>
                                     <birth/>
                                     <age/>
+                                    <contact type="email"/>
+                                    <contact type="phone"/>
                                 </person>
                             </xf:instance>
                             <xf:bind nodeset="name" required="true()"/>
-                            <xf:bind nodeset="birth" type="date" constraint=". &gt;= 1690 and . &lt;= 1792"/>
+                            <xf:bind nodeset="birth" type="date" constraint=". &gt;= 1900"/>
                             <xf:bind nodeset="age" readonly="true()" calculate="number(substring(now(), 1, 4)) - number(substring(../birth, 1, 4))" relevant="../birth[normalize-space(.)!='']"/>
+                            
+                            <xs:schema targetNamespace="http://my-schema-example.org/ns/1.0">
+                                <xs:simpleType name="phone">
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="^(\d{2}\s?){5}"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                                <xs:simpleType name="email">
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="^[^@]+@[^@]+"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:schema>
+                            
+                            <xf:bind nodeset="//contact[@type='email']" type="se:email"/>
+                            <xf:bind nodeset="//contact[@type='phone']" type="se:phone"/>
                         </xf:model>
                     </div>
                     <div type="content">
-                        <head>Validation - Exemple</head>
+                        <head>Validation</head>
+                        <p>XForms propose bien évidemment des fonctionnalités avancées pour contraindre les données :</p>
+                        <p>Ces contraintes doivent être déclarées dans le <code>&lt;xf:model/&gt;</code> à l’aide de la balise <code>&lt;xf:bind/&gt;</code></p>
+                        <list>
+                            <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-required">champs requis</ref> : <code>@required</code> (booléen ou expression XPath)</item>
+                            <item><ref target="https://www.w3.org/TR/xforms11/#model-using">types XML</ref> : <code>@type</code></item>
+                            <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-constraint">contrainte</ref> : <code>@constraint</code></item>
+                            <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-relevant">pertinence</ref> : <code>@relevant</code> (priorité sur <code>@required</code>)</item>
+                            <item><ref target="https://www.w3.org/TR/xforms11/#model-prop-calculate">valeur calculée</ref> : <code>@calculate</code></item>
+                        </list>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml">
 <![CDATA[<xf:bind nodeset="name" required="true()"/>
-<xf:bind nodeset="birth" type="date" constraint=". >= 1690 and . <= 1792"/>
+<xf:bind nodeset="birth" type="date" constraint=". >= 1900"/>
 <xf:bind
     nodeset="age" readonly="true()"
     calculate="number(substring(now(), 1, 4)) - number(substring(../birth, 1, 4))"
     relevant="../birth[normalize-space(.)!='']"/>]]>
                         </egXML>
                         <xf:group>
-                            <xf:input ref="name">
+                            <xf:input ref="name" incremental="true">
                                 <xf:label>Nom :</xf:label>
                             </xf:input>
                             <lb/>
-                            <xf:input ref="birth">
+                            <xf:input ref="birth" incremental="true">
                                 <xf:label>Date de naissance :</xf:label>
                             </xf:input>
                             <lb/>
-                            <xf:input ref="age">
+                            <xf:input ref="age" incremental="true">
                                 <xf:label>Age :</xf:label>
+                            </xf:input>
+                        </xf:group>
+                        <note type="details">
+                            <label>Que remarque-t-on avec l'utilisation de <code>@type</code> ?</label>
+                            <p>Les champs s’adaptent aux types. Cependant, la valeur affichée peut ne pas correspondre à la façon dont elle est stockée (cf. date). Le non respect du type entraîne l’affichage d’une alerte.</p>
+                            <p>L’utilisation de l’attribut <code>@incremental="true"</code> modifie l’évaluation du typage, qui se fait alors en temps réel.</p>
+                        </note>
+                        <p>Le type par défaut est <code>string</code> (chaîne de caractères), mais tous les types XML peuvent être appelés ; on peut même définir des types avec XML Schema :</p>
+                        <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
+<![CDATA[<xs:schema targetNamespace="http://my-schema-example.org/ns/1.0">
+    <xs:simpleType name="phone">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="^(\d{2}\s?){5}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="email">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="^[^@]+@[^@]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>
+
+<xf:bind nodeset="//contact[@type='email']" type="se:email"/>
+<xf:bind nodeset="//contact[@type='phone']" type="se:phone"/>]]>
+                        </egXML>
+                        <xf:group>
+                            <xf:input ref="contact[@type='email']" incremental="true">
+                                <xf:label>Email : </xf:label>
+                            </xf:input>
+                            <x:br/>
+                            <xf:input ref="contact[@type='phone']" incremental="true">
+                                <xf:label>Téléphone : </xf:label>
                             </xf:input>
                         </xf:group>
                     </div>
                 </div>
-                <div type="slide">
-                    <head>Contrôleur - Soumission</head>
-                    <p>XForms propose un module de soumission très complet comprenant de multiples paramètres de sérialisation et compatible avec de nombreux protocoles. Ces paramètres sont à déclarer dans le <code>&lt;xf:model&gt;</code> avec la balise <code>&lt;xf:submission/&gt;</code>.</p>
-                    <list>
-                        <item>Méthode de soumission : <code>@method</code></item>
-                        <item>Type MIME : <code>@mediatype</code></item>
-                        <item>Destination : <code>@resource</code></item>
-                    </list>
-                </div>
                 <div type="slide" subtype="xforms">
-                    <head>Contrôleur - Soumission - exemple</head>
+                    <head>Soumission</head>
                     <div type="model">
                         <xf:model>
                             <xf:instance>
@@ -501,7 +733,7 @@
                             <xf:submission id="submit" method="put" resource="file:greeting.xml" mediatype="application/xml">
                                 <xf:action ev:event="xforms-submit-done">
                                     <xf:message>
-                                        <xf:output value="'Données envoyées au serveur : '"/>
+                                        <xf:output value="'Données envoyées : '"/>
                                         <xf:output value="serialize(.)"/>
                                     </xf:message>
                                 </xf:action>
@@ -509,13 +741,19 @@
                         </xf:model>
                     </div>
                     <div type="content">
-                        <head>Soumission - Exemple</head>
+                        <head>Soumission</head>
+                        <p>XForms propose un module de soumission très complet comprenant de multiples paramètres de sérialisation et compatible avec de nombreux protocoles. Ces paramètres sont à déclarer dans le <code>&lt;xf:model&gt;</code> avec la balise <code>&lt;xf:submission/&gt;</code>.</p>
+                        <list>
+                            <item>Méthode de soumission : <code>@method</code></item>
+                            <item>Type MIME : <code>@mediatype</code></item>
+                            <item>Destination : <code>@resource</code></item>
+                        </list>
                         <egXML xmlns="http://www.tei-c.org/ns/Examples" rend="xml" rendition="small">
 <![CDATA[<!-- dans le <xf:model> -->
 <xf:submission id="submit" method="put" resource="file:greeting.xml" mediatype="application/xml">
    <xf:action ev:event="xforms-submit-done">
       <xf:message>
-         <xf:output value="'Données envoyées au serveur : '"/>
+         <xf:output value="'Données envoyées : '"/>
          <xf:output value="serialize(.)"/>
       </xf:message>
    </xf:action>
@@ -530,16 +768,6 @@
                             <xf:label>The End!</xf:label>
                         </xf:submit>
                     </div>
-                </div>
-                <div type="slide">
-                    <head>Références</head>
-                    <list>
-                        <item>Pemberton, Steven. 2018. « An Introduction to XForms ». XML.Com, novembre 27. <ref target="https://www.xml.com/articles/2018/11/27/introduction-xforms/">https://www.xml.com/articles/2018/11/27/introduction-xforms/</ref>.</item>
-                        <item>Pemberton, Steven. 2019. « Viewing Data with XForms ». XML.Com, février 8. <ref target="https://www.xml.com/articles/2019/02/08/viewing-data-xforms/">https://www.xml.com/articles/2019/02/08/viewing-data-xforms/</ref>.</item>
-                        <item>Pemberton, Steven. 2019. « A Calendar in XForms ». XML.Com, mars 7. <ref target="https://www.xml.com/articles/2019/03/07/calendar-xforms/">https://www.xml.com/articles/2019/03/07/calendar-xforms/</ref>.</item>
-                        <item>Pemberton, Steven. 2019. « A Clock in XForms ». XML.Com, avril 17. <ref target="https://www.xml.com/articles/2019/04/07/clock-xforms/">https://www.xml.com/articles/2019/04/07/clock-xforms/</ref>.</item>
-                        <item>Josselin Morvan. <ref target="https://github.com/sardinecan/xforms4hss/blob/443027a6669b1b09a7eb30c90f66b7de5f57c982/proposition/xforms4shs_Proposal.md#L4">XForms pour les SHS</ref></item>
-                    </list>
                 </div>
                 <div type="slide">
                     <head>The End</head>

@@ -72,6 +72,13 @@
             <xf:group>
                 <xf:label>Contacts</xf:label>
                 <xf:repeat nodeset="pdn:contact" id="contact">
+                    <xf:label>
+                        Contact <xf:output value="position()"/>
+                        <xf:trigger ref="self::pdn:contact[parent::*[count(pdn:contact) &gt; 1]]">
+                            <xf:label>-</xf:label>
+                            <xf:delete nodeset="." ev:event="DOMActivate" if="parent::*[count(pdn:contact) &gt; 1]"/>
+                        </xf:trigger>
+                    </xf:label>
                     <xf:select1 ref="@type">
                         <xf:label>Type</xf:label>
                         <xf:itemset nodeset="instance('contactTypes')/pdn:type">

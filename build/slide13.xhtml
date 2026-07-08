@@ -1,38 +1,88 @@
-<!DOCTYPE html
-  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+<?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ev="http://www.w3.org/2001/xml-events"
+      xmlns:file="http://expath.org/ns/file"
+      xmlns:se="http://my-schema-example.org/ns/1.0"
+      xmlns:tei="http://www.tei-c.org/ns/1.0"
+      xmlns:x="http://www.w3.org/1999/xhtml"
+      xmlns:xf="http://www.w3.org/2002/xforms"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xs="http://www.w3.org/2001/XMLSchema"
+      xf:bogus="fix/Firefox/namespace/issue"
+      xs:bogus="fix/Firefox/namespace/issue"
+      xlink:bogus="fix/Firefox/namespace/issue"
+      se:bogus="fix/Firefox/namespace/issue"
+      tei:bogus="fix/Firefox/namespace/issue"
+      lang="fr">
    <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta charset="utf-8"/>
       <title>PDN 2026 - Atelier XFormsInitiation aux XForms</title>
-      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
-      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css"/>
+      <link rel="stylesheet" href="../assets/css/tei.css" type="text/css"/>
+      <link rel="stylesheet"
+            href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css"/>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script>
+      <script src="../assets/js/generateid.js"/>
+      <xf:model xmlns="http://www.tei-c.org/ns/1.0">
+         <xf:instance>
+            <data xmlns="">
+               <name>Victor Hugo</name>
+               <birth when="1802"/>
+            </data>
+         </xf:instance>
+         <!--<xf:bind nodeset="age" type="integer"/>
+                            <xf:bind nodeset="birth" type="date"/>-->
+      </xf:model>
+   </head>
    <body>
       <main class="slide ">
-         
-         <h1>La vue - les contrôles simples</h1>
-         
-         <p>XForms propose plusieurs contrôles de formulaire pour interagir avec les données</p>
-         
-         <ul>
-            
-            <li>champ texte (<code>&lt;xf:input/&gt;</code>) ;</li>
-            
-            <li>zone de texte (<code>&lt;xf:textarea/&gt;</code>) ;</li>
-            
-            <li>liste à choix unique (<code>&lt;xf:select1/&gt;</code>) ;</li>
-            
-            <li>case à cocher (<code>&lt;xf:select/&gt;</code>) ;</li>
-            
-            <li>label (<code>&lt;xf:label/&gt;</code>) ;</li>
-            
-            <li>groupe contextuel (<code>&lt;xf:group/&gt;</code>)</li>
-            
-            <li>sortie textuelle (<code>&lt;xf:output/&gt;</code>) ;</li>
-            
-            <li>bouton (<code>&lt;xf:trigger/&gt;</code>)</li>
-            </ul>
-         
-         <p>Ces contrôles sont reliés à une instance par l’intermédiaire d’un attribut <code>@ref</code> prenant pour valeur un chemin <code>XPath</code>.</p>
-         
-         </main><script>hljs.highlightAll();</script></body>
+         <h1 class="">Champs texte - <code>xf:input</code>
+         </h1>
+         <p>Avec XForms, on parle plutôt de <strong>contrôles</strong> que de champs de formulaire.</p>
+         <p>Le contrôle <code>xf:input</code> correspond, globalement, au champ texte. Ce type de contrôle est placé dans le corps du document XHTML (<code>body</code>). On le relie à un nœud d’une instance par l’intermédiaire d’un attribut <code>@ref</code> et d’une expression XPath.</p>
+         <pre>
+            <code class="language-xml">
+&lt;xf:input ref="name"&gt;
+    &lt;xf:label&gt;Nom&lt;/xf:label&gt;
+&lt;/xf:input&gt;
+&lt;xf:input ref="birth/@when"&gt;
+    &lt;xf:label&gt;Date de naissance&lt;/xf:label&gt;
+&lt;/xf:input&gt;
+                        </code>
+         </pre>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:output value="serialize(.)"/>
+            <x:br/>
+            <xf:input ref="name">
+               <xf:label>Nom</xf:label>
+            </xf:input>
+            <x:br/>
+            <xf:input ref="birth/@when">
+               <xf:label>Date de naissance</xf:label>
+            </xf:input>
+         </xf:group>
+         <p>Par défaut, un champ met à jour l’instance lorsqu’on le quitte, mais ce comportement peut être modifié avec l’utilisation de l'attribut <code>@incremental="true"</code>. L’instance se mettra à jour au fur et à mesure que l’on frappe sur son clavier :</p>
+         <pre>
+            <code class="language-xml">
+&lt;xf:input ref="name" incremental="true"&gt;
+    &lt;xf:label&gt;Nom&lt;/xf:label&gt;
+&lt;/xf:input&gt;
+&lt;xf:input ref="birth/@when" incremental="true"&gt;
+    &lt;xf:label&gt;Date de naissance&lt;/xf:label&gt;
+&lt;/xf:input&gt;
+                        </code>
+         </pre>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:output value="serialize(.)"/>
+            <x:br/>
+            <xf:input ref="name" incremental="true">
+               <xf:label>Nom</xf:label>
+            </xf:input>
+            <x:br/>
+            <xf:input ref="birth/@when" incremental="true">
+               <xf:label>Date de naissance</xf:label>
+            </xf:input>
+         </xf:group>
+      </main>
+      <script>hljs.highlightAll();</script>
+   </body>
 </html>

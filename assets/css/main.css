@@ -56,6 +56,18 @@ pre {
     overflow-x:scroll;
 }
 
+.titlePage {
+  height:80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+    display:none;
+}
+
 iframe {
   width: 100%;
   min-height: calc(100vh - 2.5em);
@@ -97,9 +109,9 @@ main.slide h6 {
   margin-bottom: 0.5em;
 }
 
-main.slide:not(.titlePage) h1 {
+/*main.slide:not(.titlePage) h1 {
     margin-bottom: 1.5em;
-}
+}*/
 
 
 code {
@@ -108,7 +120,7 @@ code {
   color: var(--color-code);
 }
 
-.slide h1 {
+.slide.titlePage h1 {
   margin-top: 0;
   font-size: 3em;
 }
@@ -201,21 +213,13 @@ xforms-dialog {
 }
 
 figure {
-  margin:auto;
-  max-width: 70%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  img:not([width]) {
-    width: 100%;
-  }
-  figcaption {
-    text-align: center;
-    font-size: .8em;
-  }
+    margin:auto;
+    max-width: 70%;
+    img {
+        width: 100%;
+    }
+    figcaption {text-align: center;}
 }
-    
 
 .positif {
   color: green
@@ -230,22 +234,28 @@ figure {
   display: inline;
 }
 
-table {
-    margin: auto;
-    font-family: var(--font-code);
-    font-size: .8em;
+.slide > xforms-group {
+  border: 1px solid;
+  font-size: .8em;
+  padding: .5em;
+  font-family: var(--font-code);
 }
 
-tr:nth-child(even) {
-    background-color: var(--color-background-pre);
+pre {
+    line-height: normal;
 }
 
-.titlePage {
-  height:80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+details[open] > *:not(summary) {
+  margin: 0 0 0 20px;
+  padding-left: 15px;
+  border-left: 3px solid var(--color-border);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
 }
 
 blockquote {
@@ -268,8 +278,4 @@ blockquote:before {
 
 blockquote p:first-child {
     display: inline;
-}
-
-.hidden {
-    display:none;
 }

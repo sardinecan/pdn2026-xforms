@@ -1,29 +1,78 @@
-<!DOCTYPE html
-  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+<?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ev="http://www.w3.org/2001/xml-events"
+      xmlns:file="http://expath.org/ns/file"
+      xmlns:se="http://my-schema-example.org/ns/1.0"
+      xmlns:tei="http://www.tei-c.org/ns/1.0"
+      xmlns:x="http://www.w3.org/1999/xhtml"
+      xmlns:xf="http://www.w3.org/2002/xforms"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xs="http://www.w3.org/2001/XMLSchema"
+      xf:bogus="fix/Firefox/namespace/issue"
+      xs:bogus="fix/Firefox/namespace/issue"
+      xlink:bogus="fix/Firefox/namespace/issue"
+      se:bogus="fix/Firefox/namespace/issue"
+      tei:bogus="fix/Firefox/namespace/issue"
+      lang="fr">
    <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta charset="utf-8"/>
       <title>PDN 2026 - Atelier XFormsInitiation aux XForms</title>
-      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
-      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css"/>
+      <link rel="stylesheet" href="../assets/css/tei.css" type="text/css"/>
+      <link rel="stylesheet"
+            href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css"/>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script>
+      <script src="../assets/js/generateid.js"/>
+      <xf:model xmlns="http://www.tei-c.org/ns/1.0">
+         <xf:instance>
+            <greetings xmlns="">Merci à tous !</greetings>
+         </xf:instance>
+         <xf:submission id="submit"
+                        method="put"
+                        resource="file:greeting.xml"
+                        mediatype="application/xml">
+            <xf:action ev:event="xforms-submit-done">
+               <xf:message>
+                  <xf:output value="'Données envoyées : '"/>
+                  <xf:output value="serialize(.)"/>
+               </xf:message>
+            </xf:action>
+         </xf:submission>
+      </xf:model>
+   </head>
    <body>
       <main class="slide ">
-         
-         <h1>Contrôleur - Validation</h1>
-         
-         <p>XForms propose bien évidemment des fonctionnalités avancées pour contraindre les données :</p>
-         
-         <p>Ces contraintes doivent être déclarées dans le <code>&lt;xf:model/&gt;</code> à l’aide de la balise <code>&lt;xf:bind/&gt;</code></p>
-         
+         <h1 class="">Soumission</h1>
+         <p>XForms propose un module de soumission très complet comprenant de multiples paramètres de sérialisation et compatible avec de nombreux protocoles. Ces paramètres sont à déclarer dans le <code>&lt;xf:model&gt;</code> avec la balise <code>&lt;xf:submission/&gt;</code>.</p>
          <ul>
-            
-            <li><a href="https://www.w3.org/TR/xforms11/#model-prop-required" target="_blank">champs requis</a> : <code>@required</code></li>
-            
-            <li><a href="https://www.w3.org/TR/xforms11/#model-using" target="_blank">types XML</a> : <code>@type</code></li>
-            
-            <li><a href="https://www.w3.org/TR/xforms11/#model-prop-constraint" target="_blank">contrainte</a> : <code>@constraint</code></li>
-            
-            <li><a href="https://www.w3.org/TR/xforms11/#model-prop-calculate" target="_blank">valeur calculée</a> : <code>@calculate</code></li>
-            </ul>
-         </main><script>hljs.highlightAll();</script></body>
+            <li>Méthode de soumission : <code>@method</code>
+            </li>
+            <li>Type MIME : <code>@mediatype</code>
+            </li>
+            <li>Destination : <code>@resource</code>
+            </li>
+         </ul>
+         <pre>
+            <code class="language-xml">
+&lt;!-- dans le &lt;xf:model&gt; --&gt;
+&lt;xf:submission id="submit" method="put" resource="file:greeting.xml" mediatype="application/xml"&gt;
+   &lt;xf:action ev:event="xforms-submit-done"&gt;
+      &lt;xf:message&gt;
+         &lt;xf:output value="'Données envoyées : '"/&gt;
+         &lt;xf:output value="serialize(.)"/&gt;
+      &lt;/xf:message&gt;
+   &lt;/xf:action&gt;
+&lt;/xf:submission&gt;
+
+&lt;!-- dans le &lt;body/&gt; --&gt;
+&lt;xf:submit&gt;
+    &lt;xf:label&gt;Enregistrer&lt;/xf:label&gt;
+&lt;/xf:submit&gt;
+                        </code>
+         </pre>
+         <xf:submit xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:label>The End!</xf:label>
+         </xf:submit>
+      </main>
+      <script>hljs.highlightAll();</script>
+   </body>
 </html>

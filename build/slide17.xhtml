@@ -1,7 +1,7 @@
 <?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:ahn="http://ahn2026/ns/1.0"
       xmlns:ev="http://www.w3.org/2001/xml-events"
       xmlns:file="http://expath.org/ns/file"
+      xmlns:se="http://my-schema-example.org/ns/1.0"
       xmlns:tei="http://www.tei-c.org/ns/1.0"
       xmlns:x="http://www.w3.org/1999/xhtml"
       xmlns:xf="http://www.w3.org/2002/xforms"
@@ -10,7 +10,7 @@
       xf:bogus="fix/Firefox/namespace/issue"
       xs:bogus="fix/Firefox/namespace/issue"
       xlink:bogus="fix/Firefox/namespace/issue"
-      ahn:bogus="fix/Firefox/namespace/issue"
+      se:bogus="fix/Firefox/namespace/issue"
       tei:bogus="fix/Firefox/namespace/issue"
       lang="fr">
    <head>
@@ -22,59 +22,121 @@
             href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css"/>
       <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script>
       <script src="../assets/js/generateid.js"/>
+      <h1 class="">Validation</h1>
       <xf:model xmlns="http://www.tei-c.org/ns/1.0">
          <xf:instance>
-            <list xmlns="">
-               <item/>
-            </list>
+            <person xmlns="">
+               <name/>
+               <birth/>
+               <age/>
+               <contact type="email"/>
+               <contact type="phone"/>
+            </person>
          </xf:instance>
+         <xf:bind nodeset="name" required="true()"/>
+         <xf:bind nodeset="birth" type="date" constraint=". &gt;= 1900"/>
+         <xf:bind nodeset="age"
+                  readonly="true()"
+                  calculate="number(substring(now(), 1, 4)) - number(substring(../birth, 1, 4))"
+                  relevant="../birth[normalize-space(.)!='']"/>
+         <xs:schema targetNamespace="http://my-schema-example.org/ns/1.0">
+            <xs:simpleType name="phone">
+               <xs:restriction base="xs:string">
+                  <xs:pattern value="^(\d{2}\s?){5}"/>
+               </xs:restriction>
+            </xs:simpleType>
+            <xs:simpleType name="email">
+               <xs:restriction base="xs:string">
+                  <xs:pattern value="^[^@]+@[^@]+"/>
+               </xs:restriction>
+            </xs:simpleType>
+         </xs:schema>
+         <xf:bind nodeset="//contact[@type='email']" type="se:email"/>
+         <xf:bind nodeset="//contact[@type='phone']" type="se:phone"/>
       </xf:model>
    </head>
    <body>
       <main class="slide ">
-         <h1 class="">Actions - exemple</h1>
+         <h1 class="">Validation</h1>
+         <p>XForms propose bien évidemment des fonctionnalités avancées pour contraindre les données :</p>
+         <p>Ces contraintes doivent être déclarées dans le <code>&lt;xf:model/&gt;</code> à l’aide de la balise <code>&lt;xf:bind/&gt;</code>
+         </p>
+         <ul>
+            <li>
+               <a href="https://www.w3.org/TR/xforms11/#model-prop-required"
+                  target="_blank">champs requis</a> : <code>@required</code> (booléen ou expression XPath)</li>
+            <li>
+               <a href="https://www.w3.org/TR/xforms11/#model-using" target="_blank">types XML</a> : <code>@type</code>
+            </li>
+            <li>
+               <a href="https://www.w3.org/TR/xforms11/#model-prop-constraint"
+                  target="_blank">contrainte</a> : <code>@constraint</code>
+            </li>
+            <li>
+               <a href="https://www.w3.org/TR/xforms11/#model-prop-relevant"
+                  target="_blank">pertinence</a> : <code>@relevant</code> (priorité sur <code>@required</code>)</li>
+            <li>
+               <a href="https://www.w3.org/TR/xforms11/#model-prop-calculate"
+                  target="_blank">valeur calculée</a> : <code>@calculate</code>
+            </li>
+         </ul>
          <pre>
             <code class="language-xml">
-&lt;xf:repeat nodeset="/list/item"&gt;
-   &lt;xf:input ref="." incremental="true"&gt;
-      &lt;xf:label&gt;
-         &lt;xf:output value="concat('item ', position())"/&gt;
-         &lt;xf:trigger ref="self::item[parent::list[count(item) &gt; 1]]"&gt;
-            &lt;xf:label&gt;-&lt;/xf:label&gt;
-            &lt;xf:delete nodeset="." ev:event="DOMActivate" if="count(/list/item) &gt; 1"/&gt;
-         &lt;/xf:trigger&gt;
-      &lt;/xf:label&gt;
-   &lt;/xf:input&gt;
-   &lt;br/&gt;
-&lt;/xf:repeat&gt;
-&lt;xf:trigger&gt;
-   &lt;xf:label&gt;+&lt;/xf:label&gt;
-   &lt;xf:action ev:event="DOMActivate"&gt;
-      &lt;xf:insert nodeset="/list/item" position="after" at="last()"/&gt;
-      &lt;xf:setvalue ref="/list/item[last()]"/&gt;
-   &lt;/xf:action&gt;
-&lt;/xf:trigger&gt;
+&lt;xf:bind nodeset="name" required="true()"/&gt;
+&lt;xf:bind nodeset="birth" type="date" constraint=". &gt;= 1900"/&gt;
+&lt;xf:bind
+    nodeset="age" readonly="true()"
+    calculate="number(substring(now(), 1, 4)) - number(substring(../birth, 1, 4))"
+    relevant="../birth[normalize-space(.)!='']"/&gt;
                         </code>
          </pre>
-         <xf:repeat xmlns="http://www.tei-c.org/ns/1.0" nodeset="/list/item">
-            <xf:input ref="." incremental="true">
-               <xf:label>
-                  <xf:output value="concat('item ', position())"/>
-                  <xf:trigger ref="self::item[parent::list[count(item) &gt; 1]]">
-                     <xf:label>-</xf:label>
-                     <xf:delete nodeset="." ev:event="DOMActivate" if="count(/list/item) &gt; 1"/>
-                  </xf:trigger>
-               </xf:label>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:input ref="name" incremental="true">
+               <xf:label>Nom :</xf:label>
             </xf:input>
             <lb/>
-         </xf:repeat>
-         <xf:trigger xmlns="http://www.tei-c.org/ns/1.0">
-            <xf:label>+</xf:label>
-            <xf:action ev:event="DOMActivate">
-               <xf:insert nodeset="/list/item" position="after" at="last()"/>
-               <xf:setvalue ref="/list/item[last()]"/>
-            </xf:action>
-         </xf:trigger>
+            <xf:input ref="birth" incremental="true">
+               <xf:label>Date de naissance :</xf:label>
+            </xf:input>
+            <lb/>
+            <xf:input ref="age" incremental="true">
+               <xf:label>Age :</xf:label>
+            </xf:input>
+         </xf:group>
+         <details>
+            <summary>Que remarque-t-on avec l'utilisation de <code>@type</code> ?</summary>
+            <p>Les champs s’adaptent aux types. Cependant, la valeur affichée peut ne pas correspondre à la façon dont elle est stockée (cf. date). Le non respect du type entraîne l’affichage d’une alerte.</p>
+            <p>L’utilisation de l’attribut <code>@incremental="true"</code> modifie l’évaluation du typage, qui se fait alors en temps réel.</p>
+         </details>
+         <p>Le type par défaut est <code>string</code> (chaîne de caractères), mais tous les types XML peuvent être appelés ; on peut même définir des types avec XML Schema :</p>
+         <pre>
+            <code class="language-xml">
+&lt;xs:schema targetNamespace="http://my-schema-example.org/ns/1.0"&gt;
+    &lt;xs:simpleType name="phone"&gt;
+        &lt;xs:restriction base="xs:string"&gt;
+            &lt;xs:pattern value="^(\d{2}\s?){5}"/&gt;
+        &lt;/xs:restriction&gt;
+    &lt;/xs:simpleType&gt;
+    &lt;xs:simpleType name="email"&gt;
+        &lt;xs:restriction base="xs:string"&gt;
+            &lt;xs:pattern value="^[^@]+@[^@]+"/&gt;
+        &lt;/xs:restriction&gt;
+    &lt;/xs:simpleType&gt;
+&lt;/xs:schema&gt;
+
+&lt;xf:bind nodeset="//contact[@type='email']" type="se:email"/&gt;
+&lt;xf:bind nodeset="//contact[@type='phone']" type="se:phone"/&gt;
+                        </code>
+         </pre>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:input ref="contact[@type='email']" incremental="true">
+               <xf:label>Email : </xf:label>
+            </xf:input>
+            <x:br/>
+            <xf:input ref="contact[@type='phone']" incremental="true">
+               <xf:label>Téléphone : </xf:label>
+            </xf:input>
+         </xf:group>
       </main>
       <script>hljs.highlightAll();</script>
    </body>

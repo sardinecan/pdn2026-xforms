@@ -1,28 +1,127 @@
-<!DOCTYPE html
-  PUBLIC "'-//W3C//DTD XHTML 1.0 Strict//EN'" "'http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd'">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:file="http://expath.org/ns/file" xmlns:x="http://www.w3.org/1999/xhtml" xmlns:xf="http://www.w3.org/2002/xforms">
+<?xml-stylesheet href="../assets/xsltforms/xsltforms.xsl" type="text/xsl"?><html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ev="http://www.w3.org/2001/xml-events"
+      xmlns:file="http://expath.org/ns/file"
+      xmlns:se="http://my-schema-example.org/ns/1.0"
+      xmlns:tei="http://www.tei-c.org/ns/1.0"
+      xmlns:x="http://www.w3.org/1999/xhtml"
+      xmlns:xf="http://www.w3.org/2002/xforms"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xs="http://www.w3.org/2001/XMLSchema"
+      xf:bogus="fix/Firefox/namespace/issue"
+      xs:bogus="fix/Firefox/namespace/issue"
+      xlink:bogus="fix/Firefox/namespace/issue"
+      se:bogus="fix/Firefox/namespace/issue"
+      tei:bogus="fix/Firefox/namespace/issue"
+      lang="fr">
    <head>
-      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <meta charset="utf-8"/>
       <title>PDN 2026 - Atelier XFormsInitiation aux XForms</title>
-      <link rel="stylesheet" href="../assets/css/main.css" type="text/css" />
-      <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css" /><script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script></head>
+      <link rel="stylesheet" href="../assets/css/main.css" type="text/css"/>
+      <link rel="stylesheet" href="../assets/css/tei.css" type="text/css"/>
+      <link rel="stylesheet"
+            href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-latte.css"/>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js">/**/</script>
+      <script src="../assets/js/generateid.js"/>
+      <xf:model xmlns="http://www.tei-c.org/ns/1.0">
+         <xf:instance>
+            <person xmlns="">
+               <name/>
+               <birth when=""/>
+               <contact type=""/>
+            </person>
+         </xf:instance>
+      </xf:model>
+   </head>
    <body>
       <main class="slide ">
-         
-         <h1>Contrôleur - Actions</h1>
-         
-         <p>Les actions font partie de la couche contrôleur de XForms. Fondées sur les <a href="https://www.w3.org/TR/2003/REC-xml-events-20031014/" target="_blank">XML Events</a>,  ces actions peuvent être déclenchées en réponse à des évènements (clic sur un bouton,
-            sélection, mise à jour d’une valeur, etc.)</p>
-         
+         <h1 class="">Événements et actions - <code>ev:event</code> &amp; <code>xf:action</code>
+         </h1>
+         <p>Les actions font partie de la couche contrôleur de XForms. Fondées sur les <a href="https://www.w3.org/TR/2003/REC-xml-events-20031014/"
+               target="_blank">XML Events</a>, ces actions peuvent être déclenchées en réponse à des événements (clic sur un bouton, sélection, mise à jour d’une valeur, etc.)</p>
          <ul>
-            
-            <li>Insérer : <code>&lt;insert/&gt;</code></li>
-            
-            <li>Supprimer : <code>&lt;delete/&gt;</code></li>
-            
-            <li>Mise à jour de valeur : <code>&lt;setvalue/&gt;</code></li>
-            
-            <li>Actionner : <code>&lt;action/&gt;</code></li>
-            </ul>
-         </main><script>hljs.highlightAll();</script></body>
+            <li>Insérer : <code>&lt;insert/&gt;</code>
+            </li>
+            <li>Supprimer : <code>&lt;delete/&gt;</code>
+            </li>
+            <li>Mise à jour de valeur : <code>&lt;setvalue/&gt;</code>
+            </li>
+            <li>Actionner : <code>&lt;action/&gt;</code>
+            </li>
+            <li>Et beaucoup d’autres !</li>
+         </ul>
+         <pre>
+            <code class="language-xml">
+&lt;xf:repeat nodeset="contact" id="contact"&gt;
+    &lt;xf:label&gt;
+        Contact &lt;xf:output value="position()"/&gt;
+        &lt;xf:trigger ref="self::contact[parent::*[count(contact) &amp;gt; 1]]"&gt;
+            &lt;xf:label&gt;-&lt;/xf:label&gt;
+            &lt;xf:delete nodeset="." ev:event="DOMActivate" if="parent::*[count(contact) &amp;gt; 1]"/&gt;
+        &lt;/xf:trigger&gt;
+    &lt;/xf:label&gt;
+    &lt;xf:select1 ref="@type"/&gt;
+    &lt;xf:input ref="."/&gt;
+    &lt;xf:trigger&gt;
+        &lt;xf:label&gt;+&lt;/xf:label&gt;
+        &lt;xf:action ev:event="DOMActivate"&gt;
+            &lt;xf:insert nodeset="." at="index('contact')" position="after"/&gt;
+            &lt;xf:setvalue ref="//contact[index('contact')]/@*"/&gt;
+            &lt;xf:setvalue ref="//contact[index('contact')]"/&gt;
+        &lt;/xf:action&gt;
+    &lt;/xf:trigger&gt;
+&lt;/xf:repeat&gt;
+&lt;xf:trigger&gt;
+    &lt;xf:label&gt;+&lt;/xf:label&gt;
+    &lt;xf:action ev:event="DOMActivate"&gt;
+        &lt;xf:insert nodeset="contact" position="last()"/&gt;
+        &lt;xf:setvalue ref="//contact[last()]/@*"/&gt;
+        &lt;xf:setvalue ref="//contact[last()]"/&gt;
+    &lt;/xf:action&gt;
+&lt;/xf:trigger&gt;
+                        </code>
+         </pre>
+         <xf:group xmlns="http://www.tei-c.org/ns/1.0">
+            <xf:repeat nodeset="contact" id="contact">
+               <xf:label>
+                                    Contact <xf:output value="position()"/>
+                  <xf:trigger ref="self::contact[parent::*[count(contact) &gt; 1]]">
+                     <xf:label>-</xf:label>
+                     <xf:delete nodeset="."
+                                ev:event="DOMActivate"
+                                if="parent::*[count(contact) &gt; 1]"/>
+                  </xf:trigger>
+               </xf:label>
+               <xf:select1 ref="@type">
+                  <xf:label>Type</xf:label>
+                  <xf:item>
+                     <xf:label>e-mail</xf:label>
+                     <xf:value>email</xf:value>
+                  </xf:item>
+                  <xf:item>
+                     <xf:label>téléphone</xf:label>
+                     <xf:value>phone</xf:value>
+                  </xf:item>
+               </xf:select1>
+               <xf:input ref="."/>
+               <xf:trigger>
+                  <xf:label>+</xf:label>
+                  <xf:action ev:event="DOMActivate">
+                     <xf:insert nodeset="." at="index('contact')" position="after"/>
+                     <xf:setvalue ref="//contact[index('contact')]/@*"/>
+                     <xf:setvalue ref="//contact[index('contact')]"/>
+                  </xf:action>
+               </xf:trigger>
+            </xf:repeat>
+            <xf:trigger>
+               <xf:label>+</xf:label>
+               <xf:action ev:event="DOMActivate">
+                  <xf:insert nodeset="contact" position="last()"/>
+                  <xf:setvalue ref="//contact[last()]/@*"/>
+                  <xf:setvalue ref="//contact[last()]"/>
+               </xf:action>
+            </xf:trigger>
+         </xf:group>
+      </main>
+      <script>hljs.highlightAll();</script>
+   </body>
 </html>
